@@ -83,22 +83,22 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
 
         $repeater->add_control(
             'item_label',
-            [
+            cew_with_dynamic( [
                 'label'       => 'عنوان',
                 'type'        => \Elementor\Controls_Manager::TEXT,
                 'default'     => 'صفحه',
                 'label_block' => true,
-            ]
+            ] )
         );
 
         $repeater->add_control(
             'item_link',
-            [
+            cew_with_dynamic( [
                 'label'       => 'لینک',
                 'type'        => \Elementor\Controls_Manager::URL,
                 'default'     => [ 'url' => '#' ],
                 'label_block' => true,
-            ]
+            ] )
         );
 
         $this->add_control(
@@ -141,31 +141,32 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
 
         $this->add_control(
             'cta_text',
-            [
+            cew_with_dynamic( [
                 'label'     => 'متن دکمه',
                 'type'      => \Elementor\Controls_Manager::TEXT,
                 'default'   => 'شروع پروژه',
                 'condition' => [ 'show_cta' => 'yes' ],
-            ]
+            ] )
         );
 
         $this->add_control(
             'cta_link',
-            [
+            cew_with_dynamic( [
                 'label'       => 'لینک دکمه',
                 'type'        => \Elementor\Controls_Manager::URL,
                 'default'     => [ 'url' => '#' ],
                 'label_block' => true,
                 'condition'   => [ 'show_cta' => 'yes' ],
-            ]
+            ] )
         );
 
         $this->end_controls_section();
 
+        /* Style — Elementor GUI */
         $this->start_controls_section(
-            'style_section',
+            'style_bar_section',
             [
-                'label' => 'ظاهر',
+                'label' => 'نوار',
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -189,6 +190,31 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
                 cew_palette_color_args( '--cew-nav-accent', '{{WRAPPER}} .cew-nav', CEW_COLOR_ACCENT )
             )
         );
+
+        $this->add_control(
+            'bar_bg_color',
+            array_merge(
+                [ 'label' => 'پس‌زمینه' ],
+                cew_palette_color_args( '--cew-nav-bg', '{{WRAPPER}} .cew-nav', CEW_COLOR_WHITE )
+            )
+        );
+
+        cew_register_gui_padding( $this, 'nav_bar', '{{WRAPPER}} .cew-nav__bar' );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'style_text_section',
+            [
+                'label' => 'متن و دکمه',
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        cew_register_gui_text_style( $this, 'brand', 'برند', '{{WRAPPER}} .cew-nav__brand-text', CEW_COLOR_INK );
+        cew_register_gui_text_style( $this, 'links', 'لینک‌های منو', '{{WRAPPER}} .cew-nav__link', CEW_COLOR_MUTED );
+        cew_register_gui_text_style( $this, 'cta', 'دکمه اقدام', '{{WRAPPER}} .cew-nav__cta', CEW_COLOR_WHITE );
+        cew_register_gui_radius( $this, 'cta', '{{WRAPPER}} .cew-nav__cta', 'گردی دکمه' );
 
         $this->end_controls_section();
     }

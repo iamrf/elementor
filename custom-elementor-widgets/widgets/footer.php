@@ -335,10 +335,10 @@ class CEW_Footer_Widget extends \Elementor\Widget_Base {
 
         $this->end_controls_section();
 
-        /* ── ظاهر ── */
+        /* Style — Elementor GUI */
         $this->start_controls_section(
-            'style_section',
-            [ 'label' => 'ظاهر', 'tab' => \Elementor\Controls_Manager::TAB_STYLE ]
+            'style_box_section',
+            [ 'label' => 'جعبه', 'tab' => \Elementor\Controls_Manager::TAB_STYLE ]
         );
 
         $this->add_control(
@@ -356,6 +356,21 @@ class CEW_Footer_Widget extends \Elementor\Widget_Base {
                 cew_palette_color_args( '--cew-footer-bg', '{{WRAPPER}} .cew-footer', CEW_COLOR_INK )
             )
         );
+
+        cew_register_gui_padding( $this, 'footer', '{{WRAPPER}} .cew-footer__inner' );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'style_text_section',
+            [ 'label' => 'متن و لینک‌ها', 'tab' => \Elementor\Controls_Manager::TAB_STYLE ]
+        );
+
+        cew_register_gui_text_style( $this, 'brand', 'برند', '{{WRAPPER}} .cew-footer__brand-text', CEW_COLOR_SURFACE );
+        cew_register_gui_text_style( $this, 'tagline', 'شعار', '{{WRAPPER}} .cew-footer__tagline', CEW_COLOR_SURFACE );
+        cew_register_gui_text_style( $this, 'col_title', 'عنوان ستون', '{{WRAPPER}} .cew-footer__col-title', CEW_COLOR_SURFACE );
+        cew_register_gui_text_style( $this, 'links', 'لینک‌ها', '{{WRAPPER}} .cew-footer__link, {{WRAPPER}} .cew-footer__contact-link, {{WRAPPER}} .cew-footer__contact-text', CEW_COLOR_SURFACE );
+        cew_register_gui_text_style( $this, 'copy', 'کپی‌رایت', '{{WRAPPER}} .cew-footer__copy, {{WRAPPER}} .cew-footer__legal-link', CEW_COLOR_SURFACE );
 
         $this->end_controls_section();
     }

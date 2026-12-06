@@ -10,19 +10,25 @@
   - `--cew-surface` / `CEW_COLOR_SURFACE` (#f7f4ef), `--cew-surface-soft` / `CEW_COLOR_SOFT` (#f9f9f9)
   - `--cew-muted` / `CEW_COLOR_MUTED` (#4b5563), `--cew-line` / `CEW_COLOR_LINE` (#e5e7eb), `--cew-white` / `CEW_COLOR_WHITE` (#ffffff)
   - `--cew-on-dark` / `--cew-on-dark-muted` for text on dark heroes/footers
-- Color controls must use `cew_palette_color_args()` from `includes/helpers.php` (`global => active`, `selectors` writing a local CSS var that falls back to the palette). Never hard-code hex in widget markup/CSS outside `:root`.
+- Color controls must use `cew_palette_color_args()` / `cew_gui_color_args()` from `includes/helpers.php` (`global => active`, `selectors` so the Elementor Style panel writes CSS live). Never hard-code hex in widget markup/CSS outside `:root`.
 - Text / URL / MEDIA content controls should use `cew_with_dynamic()` so Elementor dynamic tags (site title, logo, current date, etc.) work.
 - Interactive widgets (navbar, etc.) must work via event delegation in `assets/js/widgets.js` so Elementor re-renders do not break clicks.
 
-## Editor editability (required for EVERY widget)
-All widgets must be fully editable in the Elementor edit page — never ship a widget that only works on the frontend.
+## Elementor GUI edits (required for EVERY widget)
+All widgets must be fully editable from the Elementor editor GUI (Content panel + Style panel + canvas). Never ship a widget that only works on the frontend or requires code changes for routine content/style edits.
 
 For each widget:
-1. Implement `content_template()` that mirrors `render()` so the canvas updates live when controls change.
-2. Add Elementor inline editing for every user-facing text/textarea control:
+1. **Panel Content tab** — Register every user-facing field with Elementor controls (`TEXT`, `TEXTAREA`, `URL`, `MEDIA`, `REPEATER`, `SWITCHER`, `SELECT`, etc.). Prefer `cew_with_dynamic()` on text/url/media.
+2. **Panel Style tab** — Expose visual edits via `selectors` / group controls so the canvas updates without reload:
+   - Colors: `cew_palette_color_args()` or `cew_register_gui_text_style()`
+   - Typography: `Group_Control_Typography` (via `cew_register_gui_text_style()`)
+   - Spacing / radius: `cew_register_gui_padding()` / `cew_register_gui_radius()`
+   - Prefer Elementor `selectors` over inline `style=""` for anything the Style panel owns
+3. **Live canvas preview** — Implement `content_template()` that mirrors `render()` so Content + Style changes preview immediately.
+4. **Inline canvas editing** — For every user-facing text/textarea control:
    - In `render()`: `$this->add_inline_editing_attributes( 'control_key', 'none'|'basic'|'advanced' );` then `print_render_attribute_string` on the text node (use a `<span>` inside links, never put inline-edit attrs on the `<a>` itself).
    - In `content_template()`: matching `view.addInlineEditingAttributes(...)` + `view.getRenderAttributeString(...)`.
    - Toolbars: TEXT → `none`, TEXTAREA → `basic`, WYSIWYG → `advanced`.
    - Repeater text: key form `repeater_name.<?= index ?>.field_name`.
-3. Declare `get_style_depends()` / `get_script_depends()` so assets load in editor + preview (assets registered via `wp_register_*` and hooked on `elementor/editor/*` and `elementor/preview/*`).
-4. CSS must not hide content in the editor: disable entrance animations / `opacity: 0` / `visibility: hidden` under `.elementor-editor-active` and `.elementor-editor-preview`. Keep widgets selectable and text clickable for inline edit.
+5. **Editor assets** — Declare `get_style_depends()` / `get_script_depends()` so assets load in editor + preview (assets registered via `wp_register_*` and hooked on `elementor/editor/*` and `elementor/preview/*`).
+6. **Editor visibility** — CSS must not hide content in the editor: disable entrance animations / `opacity: 0` / `visibility: hidden` under `.elementor-editor-active` and `.elementor-editor-preview`. Keep widgets selectable and text clickable for inline edit.

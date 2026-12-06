@@ -70,29 +70,48 @@ class CEW_Hero_Card_Widget extends \Elementor\Widget_Base {
 
         $this->end_controls_section();
 
+        /* Style — Elementor GUI */
         $this->start_controls_section(
-            'style_section',
+            'style_box_section',
             [
-                'label' => 'ظاهر',
+                'label' => 'جعبه',
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control(
-            'accent_color',
+            'surface_color',
             array_merge(
-                [ 'label' => 'رنگ تأکید' ],
-                cew_palette_color_args( '--cew-card-accent', '{{WRAPPER}} .cew-card', CEW_COLOR_ACCENT )
+                [ 'label' => 'پس‌زمینه' ],
+                cew_palette_color_args( '--cew-card-bg', '{{WRAPPER}} .cew-card', CEW_COLOR_SOFT )
             )
         );
 
         $this->add_control(
-            'title_color',
+            'accent_color',
             array_merge(
-                [ 'label' => 'رنگ عنوان' ],
-                cew_palette_color_args( '--cew-card-title', '{{WRAPPER}} .cew-card', CEW_COLOR_NAVY )
+                [ 'label' => 'رنگ تأکید دکمه' ],
+                cew_palette_color_args( '--cew-card-accent', '{{WRAPPER}} .cew-card', CEW_COLOR_ACCENT )
             )
         );
+
+        cew_register_gui_padding( $this, 'card', '{{WRAPPER}} .cew-card' );
+        cew_register_gui_radius( $this, 'card', '{{WRAPPER}} .cew-card' );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'style_text_section',
+            [
+                'label' => 'متن و دکمه',
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        cew_register_gui_text_style( $this, 'title', 'عنوان', '{{WRAPPER}} .cew-card__title', CEW_COLOR_NAVY );
+        cew_register_gui_text_style( $this, 'description', 'توضیحات', '{{WRAPPER}} .cew-card__desc', CEW_COLOR_MUTED );
+        cew_register_gui_text_style( $this, 'button', 'دکمه', '{{WRAPPER}} .cew-card__btn', CEW_COLOR_WHITE );
+        cew_register_gui_radius( $this, 'button', '{{WRAPPER}} .cew-card__btn', 'گردی دکمه' );
 
         $this->end_controls_section();
     }

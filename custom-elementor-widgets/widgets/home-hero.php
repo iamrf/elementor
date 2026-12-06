@@ -94,21 +94,21 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
 
         $this->add_control(
             'primary_text',
-            [
+            cew_with_dynamic( [
                 'label'   => 'متن دکمه اصلی',
                 'type'    => \Elementor\Controls_Manager::TEXT,
                 'default' => 'شروع پروژه',
-            ]
+            ] )
         );
 
         $this->add_control(
             'primary_link',
-            [
+            cew_with_dynamic( [
                 'label'       => 'لینک دکمه اصلی',
                 'type'        => \Elementor\Controls_Manager::URL,
                 'default'     => [ 'url' => '#' ],
                 'label_block' => true,
-            ]
+            ] )
         );
 
         $this->add_control(
@@ -125,32 +125,32 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
 
         $this->add_control(
             'secondary_text',
-            [
+            cew_with_dynamic( [
                 'label'     => 'متن دکمه فرعی',
                 'type'      => \Elementor\Controls_Manager::TEXT,
                 'default'   => 'نمونه کارها',
                 'condition' => [ 'show_secondary' => 'yes' ],
-            ]
+            ] )
         );
 
         $this->add_control(
             'secondary_link',
-            [
+            cew_with_dynamic( [
                 'label'       => 'لینک دکمه فرعی',
                 'type'        => \Elementor\Controls_Manager::URL,
                 'default'     => [ 'url' => '#' ],
                 'label_block' => true,
                 'condition'   => [ 'show_secondary' => 'yes' ],
-            ]
+            ] )
         );
 
         $this->end_controls_section();
 
-        /* ── استایل ── */
+        /* Style — Elementor GUI */
         $this->start_controls_section(
-            'style_section',
+            'style_layout_section',
             [
-                'label' => 'ظاهر',
+                'label' => 'چیدمان',
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -172,12 +172,16 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'overlay_opacity',
             [
-                'label'   => 'شفافیت پوشش تیره',
-                'type'    => \Elementor\Controls_Manager::SLIDER,
-                'range'   => [
+                'label'      => 'شفافیت پوشش تیره',
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range'      => [
                     'px' => [ 'min' => 0.35, 'max' => 0.85, 'step' => 0.05 ],
                 ],
-                'default' => [ 'size' => 0.62 ],
+                'default'    => [ 'size' => 0.62 ],
+                'selectors'  => [
+                    '{{WRAPPER}} .cew-hero' => '--cew-hero-overlay: {{SIZE}};',
+                ],
             ]
         );
 
@@ -188,6 +192,25 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
                 cew_palette_color_args( '--cew-hero-accent', '{{WRAPPER}} .cew-hero', CEW_COLOR_ACCENT )
             )
         );
+
+        cew_register_gui_padding( $this, 'hero', '{{WRAPPER}} .cew-hero' );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'style_text_section',
+            [
+                'label' => 'متن و دکمه‌ها',
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        cew_register_gui_text_style( $this, 'brand', 'برند', '{{WRAPPER}} .cew-hero__brand', CEW_COLOR_ACCENT );
+        cew_register_gui_text_style( $this, 'headline', 'تیتر', '{{WRAPPER}} .cew-hero__title', CEW_COLOR_SURFACE );
+        cew_register_gui_text_style( $this, 'description', 'توضیح', '{{WRAPPER}} .cew-hero__desc', CEW_COLOR_SURFACE );
+        cew_register_gui_text_style( $this, 'primary_btn', 'دکمه اصلی', '{{WRAPPER}} .cew-hero__btn--primary', CEW_COLOR_WHITE );
+        cew_register_gui_text_style( $this, 'secondary_btn', 'دکمه فرعی', '{{WRAPPER}} .cew-hero__btn--ghost', CEW_COLOR_SURFACE );
+        cew_register_gui_radius( $this, 'hero_btn', '{{WRAPPER}} .cew-hero__btn', 'گردی دکمه‌ها' );
 
         $this->end_controls_section();
     }
@@ -200,7 +223,6 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         $description = $settings['description'] ?? '';
         $bg_url      = ! empty( $settings['background_image']['url'] ) ? esc_url( $settings['background_image']['url'] ) : '';
         $min_height  = sanitize_html_class( $settings['min_height'] ?? 'tall' );
-        $opacity     = isset( $settings['overlay_opacity']['size'] ) ? floatval( $settings['overlay_opacity']['size'] ) : 0.62;
 
         $primary_url = ! empty( $settings['primary_link']['url'] ) ? esc_url( $settings['primary_link']['url'] ) : '#';
         $primary_target = ! empty( $settings['primary_link']['is_external'] ) ? ' target="_blank"' : '';
@@ -211,11 +233,7 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         $secondary_target = ! empty( $settings['secondary_link']['is_external'] ) ? ' target="_blank"' : '';
         $secondary_nofollow = ! empty( $settings['secondary_link']['nofollow'] ) ? ' rel="nofollow"' : '';
 
-        $style_vars = sprintf(
-            '--cew-hero-overlay:%s;%s',
-            esc_attr( (string) $opacity ),
-            $bg_url ? '--cew-hero-bg:url(' . esc_url( $bg_url ) . ');' : ''
-        );
+        $style_vars = $bg_url ? '--cew-hero-bg:url(' . esc_url( $bg_url ) . ');' : '';
 
         $this->add_inline_editing_attributes( 'brand', 'none' );
         $this->add_inline_editing_attributes( 'headline', 'basic' );
@@ -269,11 +287,10 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         <#
         var bgUrl = ( settings.background_image && settings.background_image.url ) ? settings.background_image.url : '';
         var minHeight = settings.min_height || 'tall';
-        var opacity = ( settings.overlay_opacity && settings.overlay_opacity.size !== undefined ) ? settings.overlay_opacity.size : 0.62;
         var primaryUrl = ( settings.primary_link && settings.primary_link.url ) ? settings.primary_link.url : '#';
         var secondaryUrl = ( settings.secondary_link && settings.secondary_link.url ) ? settings.secondary_link.url : '#';
         var showSecondary = settings.show_secondary === 'yes';
-        var styleVars = '--cew-hero-overlay:' + opacity + ';';
+        var styleVars = '';
         if ( bgUrl ) {
             styleVars += '--cew-hero-bg:url(' + bgUrl + ');';
         }

@@ -25,11 +25,12 @@
 .cew-card {
     --cew-card-accent: var(--cew-accent);
     --cew-card-title: var(--cew-navy);
+    --cew-card-bg: var(--cew-surface-soft);
 
     font-family: var(--cew-font);
     direction: rtl;
     text-align: start;
-    background: var(--cew-surface-soft);
+    background: var(--cew-card-bg);
     border-radius: var(--cew-radius-lg);
     padding: 24px;
     border: 1px solid var(--cew-line);
@@ -333,13 +334,14 @@
    ═══════════════════════════════════════ */
 .cew-nav {
     --cew-nav-accent: var(--cew-accent);
+    --cew-nav-bg: var(--cew-white);
 
     position: relative;
     z-index: 1000;
     font-family: var(--cew-font);
     direction: rtl;
     color: var(--cew-ink);
-    background: color-mix(in srgb, var(--cew-white) 92%, transparent);
+    background: color-mix(in srgb, var(--cew-nav-bg) 92%, transparent);
     border-block-end: 1px solid var(--cew-line);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
