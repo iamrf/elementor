@@ -3,14 +3,15 @@
 - All UI text, controls, and defaults must be in Persian (Farsi) with `dir="rtl"`.
 - Use `Vazirmatn` font-family and CSS Logical Properties (`margin-inline`, `padding-block`, `text-align: start`) instead of `left`/`right`.
 - Escape all outputs (`esc_html`, `esc_url`, `wp_kses_post`).
-- Unified color palette only — never invent new brand colors. Use CSS vars from `:root` in `assets/css/widgets.css` and PHP constants `CEW_COLOR_*`:
+- Unified color palette only — never invent new brand colors. Use CSS vars from `:root` in `assets/css/widgets.css`, PHP constants `CEW_COLOR_*`, and Elementor global colors (`CEW-Navy`, `CEW-Ink`, `CEW-Accent`, `CEW-Surface`, `CEW-Soft`, `CEW-Muted`, `CEW-Line`, `CEW-White`):
   - `--cew-navy` / `CEW_COLOR_NAVY` (#002244)
   - `--cew-ink` / `CEW_COLOR_INK` (#0a1628)
   - `--cew-accent` / `CEW_COLOR_ACCENT` (#fb4f14)
-  - `--cew-surface` (#f7f4ef), `--cew-surface-soft` (#f9f9f9)
-  - `--cew-muted` (#4b5563), `--cew-line` (#e5e7eb), `--cew-white` (#ffffff)
-  - `--cew-on-dark` / `--cew-on-dark-muted` for text on dark heroes
-- Accent color controls must default to `CEW_COLOR_ACCENT` and map to a local CSS var that falls back to `--cew-accent`.
+  - `--cew-surface` / `CEW_COLOR_SURFACE` (#f7f4ef), `--cew-surface-soft` / `CEW_COLOR_SOFT` (#f9f9f9)
+  - `--cew-muted` / `CEW_COLOR_MUTED` (#4b5563), `--cew-line` / `CEW_COLOR_LINE` (#e5e7eb), `--cew-white` / `CEW_COLOR_WHITE` (#ffffff)
+  - `--cew-on-dark` / `--cew-on-dark-muted` for text on dark heroes/footers
+- Color controls must use `cew_palette_color_args()` from `includes/helpers.php` (`global => active`, `selectors` writing a local CSS var that falls back to the palette). Never hard-code hex in widget markup/CSS outside `:root`.
+- Text / URL / MEDIA content controls should use `cew_with_dynamic()` so Elementor dynamic tags (site title, logo, current date, etc.) work.
 - Interactive widgets (navbar, etc.) must work via event delegation in `assets/js/widgets.js` so Elementor re-renders do not break clicks.
 
 ## Editor editability (required for EVERY widget)

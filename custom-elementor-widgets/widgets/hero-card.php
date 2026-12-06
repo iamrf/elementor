@@ -34,38 +34,64 @@ class CEW_Hero_Card_Widget extends \Elementor\Widget_Base {
 
         $this->add_control(
             'title',
-            [
+            cew_with_dynamic( [
                 'label'   => 'عنوان',
                 'type'    => \Elementor\Controls_Manager::TEXT,
                 'default' => 'طراحی وب مدرن و سریع',
-            ]
+            ] )
         );
 
         $this->add_control(
             'description',
-            [
+            cew_with_dynamic( [
                 'label'   => 'توضیحات',
                 'type'    => \Elementor\Controls_Manager::TEXTAREA,
                 'default' => 'توضیح کوتاه درباره سرویس یا محصول شما در این بخش قرار می‌گیرد.',
-            ]
+            ] )
         );
 
         $this->add_control(
             'button_text',
-            [
+            cew_with_dynamic( [
                 'label'   => 'متن دکمه',
                 'type'    => \Elementor\Controls_Manager::TEXT,
                 'default' => 'مشاهده جزئیات',
-            ]
+            ] )
         );
 
         $this->add_control(
             'button_link',
-            [
+            cew_with_dynamic( [
                 'label'   => 'لینک دکمه',
                 'type'    => \Elementor\Controls_Manager::URL,
                 'default' => [ 'url' => '#' ],
+            ] )
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'style_section',
+            [
+                'label' => 'ظاهر',
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
+        );
+
+        $this->add_control(
+            'accent_color',
+            array_merge(
+                [ 'label' => 'رنگ تأکید' ],
+                cew_palette_color_args( '--cew-card-accent', '{{WRAPPER}} .cew-card', CEW_COLOR_ACCENT )
+            )
+        );
+
+        $this->add_control(
+            'title_color',
+            array_merge(
+                [ 'label' => 'رنگ عنوان' ],
+                cew_palette_color_args( '--cew-card-title', '{{WRAPPER}} .cew-card', CEW_COLOR_NAVY )
+            )
         );
 
         $this->end_controls_section();

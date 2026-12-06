@@ -2,24 +2,27 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.3.2
+ * Version: 1.4.0
  * Text Domain: custom-ew
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'CEW_VERSION', '1.3.2' );
+define( 'CEW_VERSION', '1.4.0' );
 define( 'CEW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CEW_URL', plugin_dir_url( __FILE__ ) );
 
-/** Unified palette (keep CSS :root in sync). */
+/** Unified palette (keep CSS :root + Elementor globals in sync). */
 define( 'CEW_COLOR_NAVY', '#002244' );
 define( 'CEW_COLOR_INK', '#0a1628' );
 define( 'CEW_COLOR_ACCENT', '#fb4f14' );
 define( 'CEW_COLOR_SURFACE', '#f7f4ef' );
+define( 'CEW_COLOR_SOFT', '#f9f9f9' );
 define( 'CEW_COLOR_MUTED', '#4b5563' );
 define( 'CEW_COLOR_LINE', '#e5e7eb' );
 define( 'CEW_COLOR_WHITE', '#ffffff' );
+
+require_once CEW_PATH . 'includes/helpers.php';
 
 /**
  * Register assets so Elementor can load them in editor + preview via get_style_depends / get_script_depends.
@@ -85,9 +88,11 @@ function cew_register_widgets( $widgets_manager ) {
     require_once CEW_PATH . 'widgets/hero-card.php';
     require_once CEW_PATH . 'widgets/home-hero.php';
     require_once CEW_PATH . 'widgets/navbar.php';
+    require_once CEW_PATH . 'widgets/footer.php';
 
     $widgets_manager->register( new \CEW_Hero_Card_Widget() );
     $widgets_manager->register( new \CEW_Home_Hero_Widget() );
     $widgets_manager->register( new \CEW_Navbar_Widget() );
+    $widgets_manager->register( new \CEW_Footer_Widget() );
 }
 add_action( 'elementor/widgets/register', 'cew_register_widgets' );

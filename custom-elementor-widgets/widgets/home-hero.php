@@ -40,45 +40,45 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
 
         $this->add_control(
             'brand',
-            [
+            cew_with_dynamic( [
                 'label'       => 'نام برند',
                 'type'        => \Elementor\Controls_Manager::TEXT,
-                'default'     => 'استودیو نوآ',
+                'default'     => get_bloginfo( 'name' ) ?: 'استودیو نوآ',
                 'label_block' => true,
-            ]
+            ] )
         );
 
         $this->add_control(
             'headline',
-            [
+            cew_with_dynamic( [
                 'label'       => 'تیتر اصلی',
                 'type'        => \Elementor\Controls_Manager::TEXTAREA,
                 'rows'        => 2,
                 'default'     => 'تجربه‌ای تازه از طراحی وب، سریع و ماندگار',
                 'label_block' => true,
-            ]
+            ] )
         );
 
         $this->add_control(
             'description',
-            [
+            cew_with_dynamic( [
                 'label'       => 'توضیح کوتاه',
                 'type'        => \Elementor\Controls_Manager::TEXTAREA,
                 'rows'        => 3,
                 'default'     => 'از ایده تا انتشار، رابط‌هایی می‌سازیم که روی موبایل و دسکتاپ یکسان روان و خوانا باشند.',
                 'label_block' => true,
-            ]
+            ] )
         );
 
         $this->add_control(
             'background_image',
-            [
+            cew_with_dynamic( [
                 'label'   => 'تصویر پس‌زمینه',
                 'type'    => \Elementor\Controls_Manager::MEDIA,
                 'default' => [
                     'url' => 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80',
                 ],
-            ]
+            ] )
         );
 
         $this->end_controls_section();
@@ -183,11 +183,10 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
 
         $this->add_control(
             'accent_color',
-            [
-                'label'   => 'رنگ تأکید',
-                'type'    => \Elementor\Controls_Manager::COLOR,
-                'default' => CEW_COLOR_ACCENT,
-            ]
+            array_merge(
+                [ 'label' => 'رنگ تأکید' ],
+                cew_palette_color_args( '--cew-hero-accent', '{{WRAPPER}} .cew-hero', CEW_COLOR_ACCENT )
+            )
         );
 
         $this->end_controls_section();
@@ -202,7 +201,6 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         $bg_url      = ! empty( $settings['background_image']['url'] ) ? esc_url( $settings['background_image']['url'] ) : '';
         $min_height  = sanitize_html_class( $settings['min_height'] ?? 'tall' );
         $opacity     = isset( $settings['overlay_opacity']['size'] ) ? floatval( $settings['overlay_opacity']['size'] ) : 0.62;
-        $accent      = ! empty( $settings['accent_color'] ) ? sanitize_hex_color( $settings['accent_color'] ) : CEW_COLOR_ACCENT;
 
         $primary_url = ! empty( $settings['primary_link']['url'] ) ? esc_url( $settings['primary_link']['url'] ) : '#';
         $primary_target = ! empty( $settings['primary_link']['is_external'] ) ? ' target="_blank"' : '';
@@ -214,9 +212,8 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         $secondary_nofollow = ! empty( $settings['secondary_link']['nofollow'] ) ? ' rel="nofollow"' : '';
 
         $style_vars = sprintf(
-            '--cew-hero-overlay:%s;--cew-hero-accent:%s;%s',
+            '--cew-hero-overlay:%s;%s',
             esc_attr( (string) $opacity ),
-            esc_attr( $accent ),
             $bg_url ? '--cew-hero-bg:url(' . esc_url( $bg_url ) . ');' : ''
         );
 
@@ -273,11 +270,10 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         var bgUrl = ( settings.background_image && settings.background_image.url ) ? settings.background_image.url : '';
         var minHeight = settings.min_height || 'tall';
         var opacity = ( settings.overlay_opacity && settings.overlay_opacity.size !== undefined ) ? settings.overlay_opacity.size : 0.62;
-        var accent = settings.accent_color || '<?php echo esc_js( CEW_COLOR_ACCENT ); ?>';
         var primaryUrl = ( settings.primary_link && settings.primary_link.url ) ? settings.primary_link.url : '#';
         var secondaryUrl = ( settings.secondary_link && settings.secondary_link.url ) ? settings.secondary_link.url : '#';
         var showSecondary = settings.show_secondary === 'yes';
-        var styleVars = '--cew-hero-overlay:' + opacity + ';--cew-hero-accent:' + accent + ';';
+        var styleVars = '--cew-hero-overlay:' + opacity + ';';
         if ( bgUrl ) {
             styleVars += '--cew-hero-bg:url(' + bgUrl + ');';
         }
