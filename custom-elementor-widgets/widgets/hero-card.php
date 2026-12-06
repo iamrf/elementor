@@ -74,12 +74,19 @@ class CEW_Hero_Card_Widget extends \Elementor\Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
         $url      = ! empty( $settings['button_link']['url'] ) ? esc_url( $settings['button_link']['url'] ) : '#';
+
+        $this->add_inline_editing_attributes( 'title', 'none' );
+        $this->add_inline_editing_attributes( 'description', 'basic' );
+        $this->add_inline_editing_attributes( 'button_text', 'none' );
+
+        $this->add_render_attribute( 'title', 'class', 'cew-card__title' );
+        $this->add_render_attribute( 'description', 'class', 'cew-card__desc' );
         ?>
         <div class="cew-card" dir="rtl">
-            <h3 class="cew-card__title"><?php echo esc_html( $settings['title'] ); ?></h3>
-            <p class="cew-card__desc"><?php echo esc_html( $settings['description'] ); ?></p>
+            <h3 <?php $this->print_render_attribute_string( 'title' ); ?>><?php echo esc_html( $settings['title'] ); ?></h3>
+            <p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo esc_html( $settings['description'] ); ?></p>
             <a href="<?php echo $url; ?>" class="cew-card__btn">
-                <?php echo esc_html( $settings['button_text'] ); ?>
+                <span <?php $this->print_render_attribute_string( 'button_text' ); ?>><?php echo esc_html( $settings['button_text'] ); ?></span>
             </a>
         </div>
         <?php
@@ -89,11 +96,18 @@ class CEW_Hero_Card_Widget extends \Elementor\Widget_Base {
         ?>
         <#
         var url = ( settings.button_link && settings.button_link.url ) ? settings.button_link.url : '#';
+        view.addInlineEditingAttributes( 'title', 'none' );
+        view.addInlineEditingAttributes( 'description', 'basic' );
+        view.addInlineEditingAttributes( 'button_text', 'none' );
+        view.addRenderAttribute( 'title', 'class', 'cew-card__title' );
+        view.addRenderAttribute( 'description', 'class', 'cew-card__desc' );
         #>
         <div class="cew-card" dir="rtl">
-            <h3 class="cew-card__title">{{{ settings.title }}}</h3>
-            <p class="cew-card__desc">{{{ settings.description }}}</p>
-            <a href="{{{ url }}}" class="cew-card__btn">{{{ settings.button_text }}}</a>
+            <h3 {{{ view.getRenderAttributeString( 'title' ) }}}>{{{ settings.title }}}</h3>
+            <p {{{ view.getRenderAttributeString( 'description' ) }}}>{{{ settings.description }}}</p>
+            <a href="{{{ url }}}" class="cew-card__btn">
+                <span {{{ view.getRenderAttributeString( 'button_text' ) }}}>{{{ settings.button_text }}}</span>
+            </a>
         </div>
         <?php
     }

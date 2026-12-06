@@ -253,13 +253,51 @@
     }
 }
 
+/* Keep every CEW widget visible + clickable in Elementor editor/preview */
 .elementor-editor-active .cew-hero__media,
 .elementor-editor-active .cew-hero__inner,
 .elementor-editor-preview .cew-hero__media,
-.elementor-editor-preview .cew-hero__inner {
+.elementor-editor-preview .cew-hero__inner,
+.elementor-editor-active .cew-card,
+.elementor-editor-preview .cew-card,
+.elementor-editor-active .cew-nav,
+.elementor-editor-preview .cew-nav {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    visibility: visible !important;
+}
+
+.elementor-editor-active .cew-nav__toggle,
+.elementor-editor-preview .cew-nav__toggle {
+    display: none !important;
+}
+
+.elementor-editor-active .cew-nav__panel,
+.elementor-editor-preview .cew-nav__panel {
+    /* Always use desktop layout in editor so items stay editable without covering the canvas */
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    background: transparent !important;
+    min-block-size: 0 !important;
+    width: auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+.elementor-editor-active .cew-nav__links,
+.elementor-editor-preview .cew-nav__links {
+    flex-direction: row !important;
+    align-items: center !important;
+    width: auto !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

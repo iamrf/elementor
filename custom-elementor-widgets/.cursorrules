@@ -12,3 +12,16 @@
   - `--cew-on-dark` / `--cew-on-dark-muted` for text on dark heroes
 - Accent color controls must default to `CEW_COLOR_ACCENT` and map to a local CSS var that falls back to `--cew-accent`.
 - Interactive widgets (navbar, etc.) must work via event delegation in `assets/js/widgets.js` so Elementor re-renders do not break clicks.
+
+## Editor editability (required for EVERY widget)
+All widgets must be fully editable in the Elementor edit page — never ship a widget that only works on the frontend.
+
+For each widget:
+1. Implement `content_template()` that mirrors `render()` so the canvas updates live when controls change.
+2. Add Elementor inline editing for every user-facing text/textarea control:
+   - In `render()`: `$this->add_inline_editing_attributes( 'control_key', 'none'|'basic'|'advanced' );` then `print_render_attribute_string` on the text node (use a `<span>` inside links, never put inline-edit attrs on the `<a>` itself).
+   - In `content_template()`: matching `view.addInlineEditingAttributes(...)` + `view.getRenderAttributeString(...)`.
+   - Toolbars: TEXT → `none`, TEXTAREA → `basic`, WYSIWYG → `advanced`.
+   - Repeater text: key form `repeater_name.<?= index ?>.field_name`.
+3. Declare `get_style_depends()` / `get_script_depends()` so assets load in editor + preview (assets registered via `wp_register_*` and hooked on `elementor/editor/*` and `elementor/preview/*`).
+4. CSS must not hide content in the editor: disable entrance animations / `opacity: 0` / `visibility: hidden` under `.elementor-editor-active` and `.elementor-editor-preview`. Keep widgets selectable and text clickable for inline edit.

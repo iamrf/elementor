@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.3.1
+ * Version: 1.3.2
  * Text Domain: custom-ew
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'CEW_VERSION', '1.3.1' );
+define( 'CEW_VERSION', '1.3.2' );
 define( 'CEW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CEW_URL', plugin_dir_url( __FILE__ ) );
 

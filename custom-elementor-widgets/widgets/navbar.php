@@ -208,6 +208,10 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
         $menu_items = $settings['menu_items'] ?? [];
 
         $style = '--cew-nav-accent:' . esc_attr( $accent ?: CEW_COLOR_ACCENT ) . ';';
+
+        $this->add_inline_editing_attributes( 'brand_text', 'none' );
+        $this->add_inline_editing_attributes( 'cta_text', 'none' );
+        $this->add_render_attribute( 'brand_text', 'class', 'cew-nav__brand-text' );
         ?>
         <header class="cew-nav<?php echo esc_attr( $sticky ); ?>" dir="rtl" style="<?php echo esc_attr( $style ); ?>" data-cew-nav>
             <div class="cew-nav__bar">
@@ -216,7 +220,7 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
                         <img class="cew-nav__logo" src="<?php echo $logo_url; ?>" alt="<?php echo esc_attr( $brand_text ); ?>" width="120" height="36" />
                     <?php endif; ?>
                     <?php if ( $brand_text ) : ?>
-                        <span class="cew-nav__brand-text"><?php echo esc_html( $brand_text ); ?></span>
+                        <span <?php $this->print_render_attribute_string( 'brand_text' ); ?>><?php echo esc_html( $brand_text ); ?></span>
                     <?php endif; ?>
                 </a>
 
@@ -233,15 +237,19 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
                 <div class="cew-nav__panel" id="<?php echo esc_attr( $uid ); ?>">
                     <?php if ( ! empty( $menu_items ) ) : ?>
                         <ul class="cew-nav__links">
-                            <?php foreach ( $menu_items as $item ) :
+                            <?php foreach ( $menu_items as $index => $item ) :
                                 $label = $item['item_label'] ?? '';
                                 $url   = ! empty( $item['item_link']['url'] ) ? esc_url( $item['item_link']['url'] ) : '#';
                                 if ( '' === $label ) {
                                     continue;
                                 }
+                                $item_key = 'menu_items.' . $index . '.item_label';
+                                $this->add_inline_editing_attributes( $item_key, 'none' );
                                 ?>
                                 <li class="cew-nav__item">
-                                    <a class="cew-nav__link" href="<?php echo $url; ?>"><?php echo esc_html( $label ); ?></a>
+                                    <a class="cew-nav__link" href="<?php echo $url; ?>">
+                                        <span <?php $this->print_render_attribute_string( $item_key ); ?>><?php echo esc_html( $label ); ?></span>
+                                    </a>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
@@ -249,7 +257,7 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
 
                     <?php if ( $show_cta && ! empty( $settings['cta_text'] ) ) : ?>
                         <a class="cew-nav__cta" href="<?php echo $cta_url; ?>">
-                            <?php echo esc_html( $settings['cta_text'] ); ?>
+                            <span <?php $this->print_render_attribute_string( 'cta_text' ); ?>><?php echo esc_html( $settings['cta_text'] ); ?></span>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -259,7 +267,7 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
     }
 
     /**
-     * Live editor preview (Underscore template).
+     * Live editor preview (Underscore template) with inline editing.
      */
     protected function content_template() {
         ?>
@@ -271,6 +279,9 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
         var accent = settings.accent_color || '<?php echo esc_js( CEW_COLOR_ACCENT ); ?>';
         var showCta = settings.show_cta === 'yes';
         var ctaUrl = ( settings.cta_link && settings.cta_link.url ) ? settings.cta_link.url : '#';
+        view.addInlineEditingAttributes( 'brand_text', 'none' );
+        view.addInlineEditingAttributes( 'cta_text', 'none' );
+        view.addRenderAttribute( 'brand_text', 'class', 'cew-nav__brand-text' );
         #>
         <header class="cew-nav{{{ sticky }}}" dir="rtl" style="--cew-nav-accent:{{{ accent }}};" data-cew-nav>
             <div class="cew-nav__bar">
@@ -279,7 +290,7 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
                         <img class="cew-nav__logo" src="{{{ logoUrl }}}" alt="{{ settings.brand_text }}" width="120" height="36" />
                     <# } #>
                     <# if ( settings.brand_text ) { #>
-                        <span class="cew-nav__brand-text">{{{ settings.brand_text }}}</span>
+                        <span {{{ view.getRenderAttributeString( 'brand_text' ) }}}>{{{ settings.brand_text }}}</span>
                     <# } #>
                 </a>
 
@@ -290,19 +301,25 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
                 <div class="cew-nav__panel" id="{{{ uid }}}">
                     <# if ( settings.menu_items && settings.menu_items.length ) { #>
                         <ul class="cew-nav__links">
-                            <# _.each( settings.menu_items, function( item ) {
+                            <# _.each( settings.menu_items, function( item, index ) {
                                 if ( ! item.item_label ) return;
                                 var itemUrl = ( item.item_link && item.item_link.url ) ? item.item_link.url : '#';
+                                var itemKey = 'menu_items.' + index + '.item_label';
+                                view.addInlineEditingAttributes( itemKey, 'none' );
                             #>
                                 <li class="cew-nav__item">
-                                    <a class="cew-nav__link" href="{{{ itemUrl }}}">{{{ item.item_label }}}</a>
+                                    <a class="cew-nav__link" href="{{{ itemUrl }}}">
+                                        <span {{{ view.getRenderAttributeString( itemKey ) }}}>{{{ item.item_label }}}</span>
+                                    </a>
                                 </li>
                             <# }); #>
                         </ul>
                     <# } #>
 
                     <# if ( showCta && settings.cta_text ) { #>
-                        <a class="cew-nav__cta" href="{{{ ctaUrl }}}">{{{ settings.cta_text }}}</a>
+                        <a class="cew-nav__cta" href="{{{ ctaUrl }}}">
+                            <span {{{ view.getRenderAttributeString( 'cta_text' ) }}}>{{{ settings.cta_text }}}</span>
+                        </a>
                     <# } #>
                 </div>
             </div>

@@ -219,6 +219,16 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
             esc_attr( $accent ),
             $bg_url ? '--cew-hero-bg:url(' . esc_url( $bg_url ) . ');' : ''
         );
+
+        $this->add_inline_editing_attributes( 'brand', 'none' );
+        $this->add_inline_editing_attributes( 'headline', 'basic' );
+        $this->add_inline_editing_attributes( 'description', 'basic' );
+        $this->add_inline_editing_attributes( 'primary_text', 'none' );
+        $this->add_inline_editing_attributes( 'secondary_text', 'none' );
+
+        $this->add_render_attribute( 'brand', 'class', 'cew-hero__brand' );
+        $this->add_render_attribute( 'headline', 'class', 'cew-hero__title' );
+        $this->add_render_attribute( 'description', 'class', 'cew-hero__desc' );
         ?>
         <section class="cew-hero cew-hero--<?php echo esc_attr( $min_height ); ?>" dir="rtl" style="<?php echo esc_attr( $style_vars ); ?>">
             <div class="cew-hero__media" aria-hidden="true"></div>
@@ -226,29 +236,29 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
 
             <div class="cew-hero__inner">
                 <?php if ( $brand ) : ?>
-                    <p class="cew-hero__brand"><?php echo esc_html( $brand ); ?></p>
+                    <p <?php $this->print_render_attribute_string( 'brand' ); ?>><?php echo esc_html( $brand ); ?></p>
                 <?php endif; ?>
 
                 <?php if ( $headline ) : ?>
-                    <h1 class="cew-hero__title"><?php echo esc_html( $headline ); ?></h1>
+                    <h1 <?php $this->print_render_attribute_string( 'headline' ); ?>><?php echo esc_html( $headline ); ?></h1>
                 <?php endif; ?>
 
                 <?php if ( $description ) : ?>
-                    <p class="cew-hero__desc"><?php echo esc_html( $description ); ?></p>
+                    <p <?php $this->print_render_attribute_string( 'description' ); ?>><?php echo esc_html( $description ); ?></p>
                 <?php endif; ?>
 
                 <div class="cew-hero__actions">
                     <?php if ( ! empty( $settings['primary_text'] ) ) : ?>
                         <a class="cew-hero__btn cew-hero__btn--primary"
                            href="<?php echo $primary_url; ?>"<?php echo $primary_target . $primary_nofollow; ?>>
-                            <?php echo esc_html( $settings['primary_text'] ); ?>
+                            <span <?php $this->print_render_attribute_string( 'primary_text' ); ?>><?php echo esc_html( $settings['primary_text'] ); ?></span>
                         </a>
                     <?php endif; ?>
 
                     <?php if ( $show_secondary && ! empty( $settings['secondary_text'] ) ) : ?>
                         <a class="cew-hero__btn cew-hero__btn--ghost"
                            href="<?php echo $secondary_url; ?>"<?php echo $secondary_target . $secondary_nofollow; ?>>
-                            <?php echo esc_html( $settings['secondary_text'] ); ?>
+                            <span <?php $this->print_render_attribute_string( 'secondary_text' ); ?>><?php echo esc_html( $settings['secondary_text'] ); ?></span>
                         </a>
                     <?php endif; ?>
                 </div>
@@ -271,26 +281,38 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         if ( bgUrl ) {
             styleVars += '--cew-hero-bg:url(' + bgUrl + ');';
         }
+        view.addInlineEditingAttributes( 'brand', 'none' );
+        view.addInlineEditingAttributes( 'headline', 'basic' );
+        view.addInlineEditingAttributes( 'description', 'basic' );
+        view.addInlineEditingAttributes( 'primary_text', 'none' );
+        view.addInlineEditingAttributes( 'secondary_text', 'none' );
+        view.addRenderAttribute( 'brand', 'class', 'cew-hero__brand' );
+        view.addRenderAttribute( 'headline', 'class', 'cew-hero__title' );
+        view.addRenderAttribute( 'description', 'class', 'cew-hero__desc' );
         #>
         <section class="cew-hero cew-hero--{{{ minHeight }}}" dir="rtl" style="{{{ styleVars }}}">
             <div class="cew-hero__media" aria-hidden="true"></div>
             <div class="cew-hero__veil" aria-hidden="true"></div>
             <div class="cew-hero__inner">
                 <# if ( settings.brand ) { #>
-                    <p class="cew-hero__brand">{{{ settings.brand }}}</p>
+                    <p {{{ view.getRenderAttributeString( 'brand' ) }}}>{{{ settings.brand }}}</p>
                 <# } #>
                 <# if ( settings.headline ) { #>
-                    <h1 class="cew-hero__title">{{{ settings.headline }}}</h1>
+                    <h1 {{{ view.getRenderAttributeString( 'headline' ) }}}>{{{ settings.headline }}}</h1>
                 <# } #>
                 <# if ( settings.description ) { #>
-                    <p class="cew-hero__desc">{{{ settings.description }}}</p>
+                    <p {{{ view.getRenderAttributeString( 'description' ) }}}>{{{ settings.description }}}</p>
                 <# } #>
                 <div class="cew-hero__actions">
                     <# if ( settings.primary_text ) { #>
-                        <a class="cew-hero__btn cew-hero__btn--primary" href="{{{ primaryUrl }}}">{{{ settings.primary_text }}}</a>
+                        <a class="cew-hero__btn cew-hero__btn--primary" href="{{{ primaryUrl }}}">
+                            <span {{{ view.getRenderAttributeString( 'primary_text' ) }}}>{{{ settings.primary_text }}}</span>
+                        </a>
                     <# } #>
                     <# if ( showSecondary && settings.secondary_text ) { #>
-                        <a class="cew-hero__btn cew-hero__btn--ghost" href="{{{ secondaryUrl }}}">{{{ settings.secondary_text }}}</a>
+                        <a class="cew-hero__btn cew-hero__btn--ghost" href="{{{ secondaryUrl }}}">
+                            <span {{{ view.getRenderAttributeString( 'secondary_text' ) }}}>{{{ settings.secondary_text }}}</span>
+                        </a>
                     <# } #>
                 </div>
             </div>
