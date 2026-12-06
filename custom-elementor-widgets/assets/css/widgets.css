@@ -1,79 +1,92 @@
+/* ═══════════════════════════════════════
+   Unified CEW color palette
+   ═══════════════════════════════════════ */
+:root {
+    --cew-navy: #002244;
+    --cew-ink: #0a1628;
+    --cew-accent: #fb4f14;
+    --cew-accent-hover: #e24610;
+    --cew-surface: #f7f4ef;
+    --cew-surface-soft: #f9f9f9;
+    --cew-muted: #4b5563;
+    --cew-line: #e5e7eb;
+    --cew-white: #ffffff;
+    --cew-on-dark: #f7f4ef;
+    --cew-on-dark-muted: rgba(247, 244, 239, 0.82);
+    --cew-overlay: rgba(6, 14, 28, 0.62);
+    --cew-radius: 10px;
+    --cew-radius-lg: 16px;
+    --cew-font: 'Vazirmatn', sans-serif;
+}
+
+/* ═══════════════════════════════════════
+   Hero Card
+   ═══════════════════════════════════════ */
 .cew-card {
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: var(--cew-font);
     direction: rtl;
     text-align: start;
-    background: #f9f9f9;
-    border-radius: 16px;
+    background: var(--cew-surface-soft);
+    border-radius: var(--cew-radius-lg);
     padding: 24px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--cew-line);
 }
 
 .cew-card__title {
     margin-block: 0 12px;
     font-size: 1.25rem;
     font-weight: 700;
-    color: #002244;
+    color: var(--cew-navy);
 }
 
 .cew-card__desc {
     margin-block: 0 20px;
     font-size: 0.95rem;
     line-height: 1.8;
-    color: #4b5563;
+    color: var(--cew-muted);
 }
 
 .cew-card__btn {
     display: inline-block;
     padding: 10px 20px;
-    background: #fb4f14;
-    color: #ffffff;
+    background: var(--cew-accent);
+    color: var(--cew-white);
     border-radius: 8px;
     text-decoration: none;
     font-weight: 500;
-    transition: opacity 0.2s ease;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .cew-card__btn:hover {
-    opacity: 0.9;
-    color: #ffffff;
+    background: var(--cew-accent-hover);
+    color: var(--cew-white);
 }
 
 /* ═══════════════════════════════════════
-   Home Hero — full-bleed, RTL, responsive
+   Home Hero
    ═══════════════════════════════════════ */
-
 .cew-hero {
     --cew-hero-overlay: 0.62;
-    --cew-hero-accent: #fb4f14;
-    --cew-hero-ink: #f7f4ef;
-    --cew-hero-muted: rgba(247, 244, 239, 0.82);
+    --cew-hero-accent: var(--cew-accent);
 
     position: relative;
     isolation: isolate;
     overflow: hidden;
     display: grid;
     align-items: end;
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: var(--cew-font);
     direction: rtl;
     text-align: start;
-    color: var(--cew-hero-ink);
-    background: #0a1628;
+    color: var(--cew-on-dark);
+    background: var(--cew-ink);
     min-block-size: 72svh;
     padding-block: clamp(3.5rem, 10vw, 7rem);
     padding-inline: clamp(1.25rem, 5vw, 5rem);
 }
 
-.cew-hero--compact {
-    min-block-size: 58svh;
-}
-
-.cew-hero--tall {
-    min-block-size: 78svh;
-}
-
-.cew-hero--full {
-    min-block-size: 100svh;
-}
+.cew-hero--compact { min-block-size: 58svh; }
+.cew-hero--tall { min-block-size: 78svh; }
+.cew-hero--full { min-block-size: 100svh; }
 
 .cew-hero__media,
 .cew-hero__veil {
@@ -84,12 +97,12 @@
 
 .cew-hero__media {
     z-index: 0;
-    background-color: #0a1628;
+    background-color: var(--cew-ink);
     background-image: var(--cew-hero-bg);
     background-size: cover;
     background-position: center;
     transform: scale(1.04);
-    animation: cew-hero- ken 18s ease-out forwards;
+    animation: cew-hero-ken 18s ease-out forwards;
 }
 
 .cew-hero__veil {
@@ -115,7 +128,6 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
     opacity: 1;
     animation: cew-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -127,7 +139,7 @@
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.25;
-    color: var(--cew-hero-ink);
+    color: var(--cew-on-dark);
 }
 
 .cew-hero__brand::after {
@@ -156,9 +168,8 @@
     margin-block-end: 1.75rem;
     max-inline-size: 34ch;
     font-size: clamp(0.95rem, 2.1vw, 1.1rem);
-    font-weight: 400;
     line-height: 1.85;
-    color: var(--cew-hero-muted);
+    color: var(--cew-on-dark-muted);
 }
 
 .cew-hero__actions {
@@ -176,62 +187,52 @@
     min-block-size: 3rem;
     padding-block: 0.85rem;
     padding-inline: 1.4rem;
-    border-radius: 10px;
+    border-radius: var(--cew-radius);
     font-family: inherit;
     font-size: 0.98rem;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
     text-align: center;
-    transition:
-        background-color 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease,
-        transform 0.2s ease,
-        opacity 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .cew-hero__btn:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--cew-white);
     outline-offset: 3px;
 }
 
 .cew-hero__btn--primary {
     background: var(--cew-hero-accent);
-    color: #ffffff;
+    color: var(--cew-white);
     border: 1px solid transparent;
 }
 
 .cew-hero__btn--primary:hover {
-    color: #ffffff;
+    color: var(--cew-white);
     filter: brightness(1.06);
     transform: translateY(-1px);
 }
 
 .cew-hero__btn--ghost {
     background: rgba(255, 255, 255, 0.08);
-    color: var(--cew-hero-ink);
+    color: var(--cew-on-dark);
     border: 1px solid rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(6px);
 }
 
 .cew-hero__btn--ghost:hover {
     background: rgba(255, 255, 255, 0.16);
-    color: #ffffff;
+    color: var(--cew-white);
     border-color: rgba(255, 255, 255, 0.55);
 }
 
-/* Mobile: full-width stacked CTAs for easy tapping */
 @media (max-width: 640px) {
     .cew-hero {
-        align-items: end;
         padding-block: clamp(3rem, 16vw, 4.5rem) clamp(2.5rem, 12vw, 3.5rem);
     }
 
-    .cew-hero__title {
-        max-inline-size: none;
-    }
-
+    .cew-hero__title,
     .cew-hero__desc {
         max-inline-size: none;
     }
@@ -252,7 +253,6 @@
     }
 }
 
-/* Elementor editor/preview: never leave content invisible */
 .elementor-editor-active .cew-hero__media,
 .elementor-editor-active .cew-hero__inner,
 .elementor-editor-preview .cew-hero__media,
@@ -278,43 +278,28 @@
 }
 
 @keyframes cew-hero-rise {
-    from {
-        opacity: 0;
-        transform: translateY(1.25rem);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(1.25rem); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes cew-hero-ken {
-    from {
-        transform: scale(1.04);
-    }
-    to {
-        transform: scale(1);
-    }
+    from { transform: scale(1.04); }
+    to { transform: scale(1); }
 }
 
 /* ═══════════════════════════════════════
-   Navbar — clean, RTL, mobile-first
+   Navbar
    ═══════════════════════════════════════ */
-
 .cew-nav {
-    --cew-nav-accent: #fb4f14;
-    --cew-nav-ink: #0a1628;
-    --cew-nav-muted: #4b5563;
-    --cew-nav-surface: rgba(255, 255, 255, 0.92);
-    --cew-nav-line: rgba(10, 22, 40, 0.08);
+    --cew-nav-accent: var(--cew-accent);
 
     position: relative;
-    z-index: 100;
-    font-family: 'Vazirmatn', sans-serif;
+    z-index: 1000;
+    font-family: var(--cew-font);
     direction: rtl;
-    color: var(--cew-nav-ink);
-    background: var(--cew-nav-surface);
-    border-block-end: 1px solid var(--cew-nav-line);
+    color: var(--cew-ink);
+    background: color-mix(in srgb, var(--cew-white) 92%, transparent);
+    border-block-end: 1px solid var(--cew-line);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
 }
@@ -341,13 +326,14 @@
     align-items: center;
     gap: 0.65rem;
     text-decoration: none;
-    color: var(--cew-nav-ink);
+    color: var(--cew-ink);
     flex-shrink: 0;
-    z-index: 2;
+    position: relative;
+    z-index: 1002;
 }
 
 .cew-nav__brand:hover {
-    color: var(--cew-nav-ink);
+    color: var(--cew-ink);
 }
 
 .cew-nav__logo {
@@ -367,15 +353,17 @@
 .cew-nav__toggle {
     display: none;
     position: relative;
-    z-index: 2;
+    z-index: 1002;
     inline-size: 2.75rem;
     block-size: 2.75rem;
     padding: 0;
-    border: 1px solid var(--cew-nav-line);
-    border-radius: 10px;
-    background: #ffffff;
+    border: 1px solid var(--cew-line);
+    border-radius: var(--cew-radius);
+    background: var(--cew-white);
     cursor: pointer;
-    color: var(--cew-nav-ink);
+    color: var(--cew-ink);
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .cew-nav__toggle:focus-visible {
@@ -392,7 +380,7 @@
     margin-inline: auto;
     border-radius: 999px;
     background: currentColor;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
 }
 
 .cew-nav__toggle-lines {
@@ -406,13 +394,8 @@
     inset-inline-start: 0;
 }
 
-.cew-nav__toggle-lines::before {
-    transform: translateY(-6px);
-}
-
-.cew-nav__toggle-lines::after {
-    transform: translateY(6px);
-}
+.cew-nav__toggle-lines::before { transform: translateY(-6px); }
+.cew-nav__toggle-lines::after { transform: translateY(6px); }
 
 .cew-nav.is-open .cew-nav__toggle-lines {
     background: transparent;
@@ -451,7 +434,7 @@
     padding-block: 0.35rem;
     padding-inline: 0.85rem;
     border-radius: 8px;
-    color: var(--cew-nav-muted);
+    color: var(--cew-muted);
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 500;
@@ -460,8 +443,8 @@
 
 .cew-nav__link:hover,
 .cew-nav__link:focus-visible {
-    color: var(--cew-nav-ink);
-    background: rgba(10, 22, 40, 0.04);
+    color: var(--cew-ink);
+    background: color-mix(in srgb, var(--cew-ink) 4%, transparent);
 }
 
 .cew-nav__link:focus-visible {
@@ -476,23 +459,23 @@
     min-block-size: 2.6rem;
     padding-block: 0.55rem;
     padding-inline: 1.1rem;
-    border-radius: 10px;
+    border-radius: var(--cew-radius);
     background: var(--cew-nav-accent);
-    color: #ffffff;
+    color: var(--cew-white);
     text-decoration: none;
     font-size: 0.92rem;
     font-weight: 600;
     white-space: nowrap;
-    transition: filter 0.15s ease, transform 0.15s ease;
+    transition: background-color 0.15s ease, filter 0.15s ease;
 }
 
 .cew-nav__cta:hover {
-    color: #ffffff;
-    filter: brightness(1.05);
+    color: var(--cew-white);
+    background: var(--cew-accent-hover);
 }
 
 .cew-nav__cta:focus-visible {
-    outline: 2px solid var(--cew-nav-ink);
+    outline: 2px solid var(--cew-ink);
     outline-offset: 2px;
 }
 
@@ -500,7 +483,7 @@ body.cew-nav-lock {
     overflow: hidden;
 }
 
-/* Tablet / mobile drawer */
+/* Mobile drawer — class-only (no [hidden] fights) */
 @media (max-width: 900px) {
     .cew-nav__toggle {
         display: inline-flex;
@@ -511,7 +494,7 @@ body.cew-nav-lock {
     .cew-nav__panel {
         position: fixed;
         inset: 0;
-        z-index: 1;
+        z-index: 1001;
         display: flex;
         flex-direction: column;
         align-items: stretch;
@@ -519,15 +502,12 @@ body.cew-nav-lock {
         gap: 1.25rem;
         padding-block: 5.5rem 2rem;
         padding-inline: clamp(1.25rem, 5vw, 2rem);
-        background: #ffffff;
-        transform: translateY(-0.5rem);
+        background: var(--cew-white);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition:
-            opacity 0.2s ease,
-            transform 0.2s ease,
-            visibility 0.2s ease;
+        transform: translateY(-0.35rem);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
     }
 
     .cew-nav.is-open .cew-nav__panel {
@@ -535,10 +515,6 @@ body.cew-nav-lock {
         visibility: visible;
         pointer-events: auto;
         transform: none;
-    }
-
-    .cew-nav__panel[hidden] {
-        display: none !important;
     }
 
     .cew-nav__links {
@@ -552,8 +528,7 @@ body.cew-nav-lock {
         min-block-size: 3rem;
         padding-inline: 1rem;
         font-size: 1.05rem;
-        color: var(--cew-nav-ink);
-        border: 1px solid transparent;
+        color: var(--cew-ink);
     }
 
     .cew-nav__cta {
@@ -563,47 +538,26 @@ body.cew-nav-lock {
     }
 }
 
-/* Editor: always show nav panel so layout is editable */
-.elementor-editor-active .cew-nav__panel,
-.elementor-editor-preview .cew-nav__panel {
-    position: static !important;
-    inset: auto !important;
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    padding: 0 !important;
-    background: transparent !important;
-}
+/* Desktop editor canvas: keep compact bar readable.
+   Do NOT force-hide toggle in mobile preview — burger must be testable. */
+@media (min-width: 901px) {
+    .elementor-editor-active .cew-nav__toggle,
+    .elementor-editor-preview .cew-nav__toggle {
+        display: none !important;
+    }
 
-.elementor-editor-active .cew-nav__toggle,
-.elementor-editor-preview .cew-nav__toggle {
-    display: none !important;
-}
-
-@media (max-width: 900px) {
     .elementor-editor-active .cew-nav__panel,
     .elementor-editor-preview .cew-nav__panel {
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 0.5rem;
-    }
-
-    .elementor-editor-active .cew-nav__links,
-    .elementor-editor-preview .cew-nav__links {
-        flex-direction: row;
-        flex-wrap: wrap;
-        width: auto;
-    }
-
-    .elementor-editor-active .cew-nav__cta,
-    .elementor-editor-preview .cew-nav__cta {
-        width: auto;
-        min-block-size: 2.6rem;
-        margin-block-start: 0;
+        position: static !important;
+        inset: auto !important;
+        display: flex !important;
+        flex-direction: row !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        padding: 0 !important;
+        background: transparent !important;
     }
 }
 
@@ -613,9 +567,5 @@ body.cew-nav-lock {
     .cew-nav__toggle-lines::before,
     .cew-nav__toggle-lines::after {
         transition: none;
-    }
-
-    .cew-nav__cta:hover {
-        transform: none;
     }
 }

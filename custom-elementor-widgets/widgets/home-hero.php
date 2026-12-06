@@ -186,7 +186,7 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
             [
                 'label'   => 'رنگ تأکید',
                 'type'    => \Elementor\Controls_Manager::COLOR,
-                'default' => '#fb4f14',
+                'default' => CEW_COLOR_ACCENT,
             ]
         );
 
@@ -202,7 +202,7 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         $bg_url      = ! empty( $settings['background_image']['url'] ) ? esc_url( $settings['background_image']['url'] ) : '';
         $min_height  = sanitize_html_class( $settings['min_height'] ?? 'tall' );
         $opacity     = isset( $settings['overlay_opacity']['size'] ) ? floatval( $settings['overlay_opacity']['size'] ) : 0.62;
-        $accent      = ! empty( $settings['accent_color'] ) ? sanitize_hex_color( $settings['accent_color'] ) : '#fb4f14';
+        $accent      = ! empty( $settings['accent_color'] ) ? sanitize_hex_color( $settings['accent_color'] ) : CEW_COLOR_ACCENT;
 
         $primary_url = ! empty( $settings['primary_link']['url'] ) ? esc_url( $settings['primary_link']['url'] ) : '#';
         $primary_target = ! empty( $settings['primary_link']['is_external'] ) ? ' target="_blank"' : '';
@@ -263,7 +263,7 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         var bgUrl = ( settings.background_image && settings.background_image.url ) ? settings.background_image.url : '';
         var minHeight = settings.min_height || 'tall';
         var opacity = ( settings.overlay_opacity && settings.overlay_opacity.size !== undefined ) ? settings.overlay_opacity.size : 0.62;
-        var accent = settings.accent_color || '#fb4f14';
+        var accent = settings.accent_color || '<?php echo esc_js( CEW_COLOR_ACCENT ); ?>';
         var primaryUrl = ( settings.primary_link && settings.primary_link.url ) ? settings.primary_link.url : '#';
         var secondaryUrl = ( settings.secondary_link && settings.secondary_link.url ) ? settings.secondary_link.url : '#';
         var showSecondary = settings.show_secondary === 'yes';

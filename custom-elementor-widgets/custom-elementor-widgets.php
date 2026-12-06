@@ -2,15 +2,24 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.2.0
+ * Version: 1.3.0
  * Text Domain: custom-ew
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'CEW_VERSION', '1.2.0' );
+define( 'CEW_VERSION', '1.3.0' );
 define( 'CEW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CEW_URL', plugin_dir_url( __FILE__ ) );
+
+/** Unified palette (keep CSS :root in sync). */
+define( 'CEW_COLOR_NAVY', '#002244' );
+define( 'CEW_COLOR_INK', '#0a1628' );
+define( 'CEW_COLOR_ACCENT', '#fb4f14' );
+define( 'CEW_COLOR_SURFACE', '#f7f4ef' );
+define( 'CEW_COLOR_MUTED', '#4b5563' );
+define( 'CEW_COLOR_LINE', '#e5e7eb' );
+define( 'CEW_COLOR_WHITE', '#ffffff' );
 
 /**
  * Register assets so Elementor can load them in editor + preview via get_style_depends / get_script_depends.
@@ -53,8 +62,11 @@ function cew_enqueue_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'cew_enqueue_assets' );
 add_action( 'elementor/preview/enqueue_styles', 'cew_enqueue_assets' );
+add_action( 'elementor/preview/enqueue_scripts', 'cew_enqueue_assets' );
 add_action( 'elementor/frontend/after_enqueue_styles', 'cew_enqueue_assets' );
+add_action( 'elementor/frontend/after_enqueue_scripts', 'cew_enqueue_assets' );
 add_action( 'elementor/editor/after_enqueue_styles', 'cew_enqueue_assets' );
+add_action( 'elementor/editor/after_enqueue_scripts', 'cew_enqueue_assets' );
 
 // ثبت دسته‌بندی اختصاصی در پنل المنتور
 function cew_add_widget_categories( $elements_manager ) {

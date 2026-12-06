@@ -187,7 +187,7 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
             [
                 'label'   => 'رنگ تأکید',
                 'type'    => \Elementor\Controls_Manager::COLOR,
-                'default' => '#fb4f14',
+                'default' => CEW_COLOR_ACCENT,
             ]
         );
 
@@ -202,12 +202,12 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
         $brand_url  = ! empty( $settings['brand_link']['url'] ) ? esc_url( $settings['brand_link']['url'] ) : home_url( '/' );
         $logo_url   = ! empty( $settings['brand_logo']['url'] ) ? esc_url( $settings['brand_logo']['url'] ) : '';
         $sticky     = ( $settings['sticky'] ?? '' ) === 'yes' ? ' cew-nav--sticky' : '';
-        $accent     = ! empty( $settings['accent_color'] ) ? sanitize_hex_color( $settings['accent_color'] ) : '#fb4f14';
+        $accent     = ! empty( $settings['accent_color'] ) ? sanitize_hex_color( $settings['accent_color'] ) : CEW_COLOR_ACCENT;
         $show_cta   = ( $settings['show_cta'] ?? '' ) === 'yes';
         $cta_url    = ! empty( $settings['cta_link']['url'] ) ? esc_url( $settings['cta_link']['url'] ) : '#';
         $menu_items = $settings['menu_items'] ?? [];
 
-        $style = '--cew-nav-accent:' . esc_attr( $accent ?: '#fb4f14' ) . ';';
+        $style = '--cew-nav-accent:' . esc_attr( $accent ?: CEW_COLOR_ACCENT ) . ';';
         ?>
         <header class="cew-nav<?php echo esc_attr( $sticky ); ?>" dir="rtl" style="<?php echo esc_attr( $style ); ?>" data-cew-nav>
             <div class="cew-nav__bar">
@@ -268,7 +268,7 @@ class CEW_Navbar_Widget extends \Elementor\Widget_Base {
         var brandUrl = ( settings.brand_link && settings.brand_link.url ) ? settings.brand_link.url : '#';
         var logoUrl = ( settings.brand_logo && settings.brand_logo.url ) ? settings.brand_logo.url : '';
         var sticky = settings.sticky === 'yes' ? ' cew-nav--sticky' : '';
-        var accent = settings.accent_color || '#fb4f14';
+        var accent = settings.accent_color || '<?php echo esc_js( CEW_COLOR_ACCENT ); ?>';
         var showCta = settings.show_cta === 'yes';
         var ctaUrl = ( settings.cta_link && settings.cta_link.url ) ? settings.cta_link.url : '#';
         #>

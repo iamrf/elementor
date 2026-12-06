@@ -1,93 +1,92 @@
 (function () {
   'use strict';
 
-  function closeNav(root, toggle, panel) {
-    root.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    panel.setAttribute('hidden', '');
-    document.body.classList.remove('cew-nav-lock');
+  var MQ = '(max-width: 900px)';
+
+  function isMobile() {
+    return window.matchMedia(MQ).matches;
   }
 
-  function openNav(root, toggle, panel) {
-    root.classList.add('is-open');
-    toggle.setAttribute('aria-expanded', 'true');
-    panel.removeAttribute('hidden');
-    document.body.classList.add('cew-nav-lock');
+  function getParts(root) {
+    return {
+      toggle: root.querySelector('.cew-nav__toggle'),
+      panel: root.querySelector('.cew-nav__panel'),
+    };
   }
 
-  function initNavbar(root) {
-    if (!root || root.dataset.cewNavReady === '1') return;
-    root.dataset.cewNavReady = '1';
+  function setOpen(root, open) {
+    var parts = getParts(root);
+    if (!parts.toggle || !parts.panel) return;
 
-    var toggle = root.querySelector('.cew-nav__toggle');
-    var panel = root.querySelector('.cew-nav__panel');
-    if (!toggle || !panel) return;
+    root.classList.toggle('is-open', open);
+    parts.toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('cew-nav-lock', open && isMobile());
+  }
 
-    // Desktop starts expanded; mobile uses [hidden] until opened.
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      panel.setAttribute('hidden', '');
-      toggle.setAttribute('aria-expanded', 'false');
-    } else {
-      panel.removeAttribute('hidden');
-      toggle.setAttribute('aria-expanded', 'false');
+  function closeAll() {
+    document.querySelectorAll('.cew-nav.is-open').forEach(function (root) {
+      setOpen(root, false);
+    });
+  }
+
+  // Event delegation — works even if Elementor re-renders the widget
+  document.addEventListener('click', function (event) {
+    var toggle = event.target.closest('.cew-nav__toggle');
+    if (toggle) {
+      event.preventDefault();
+      event.stopPropagation();
+      var root = toggle.closest('.cew-nav');
+      if (!root) return;
+      setOpen(root, !root.classList.contains('is-open'));
+      return;
     }
 
-    toggle.addEventListener('click', function () {
-      var isOpen = root.classList.contains('is-open');
-      if (isOpen) {
-        closeNav(root, toggle, panel);
-      } else {
-        openNav(root, toggle, panel);
-      }
-    });
+    var link = event.target.closest('.cew-nav__panel a');
+    if (link && isMobile()) {
+      var nav = link.closest('.cew-nav');
+      if (nav) setOpen(nav, false);
+      return;
+    }
 
-    panel.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (window.matchMedia('(max-width: 900px)').matches) {
-          closeNav(root, toggle, panel);
-        }
-      });
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && root.classList.contains('is-open')) {
-        closeNav(root, toggle, panel);
-        toggle.focus();
-      }
-    });
-
-    window.addEventListener('resize', function () {
-      if (!window.matchMedia('(max-width: 900px)').matches) {
-        root.classList.remove('is-open');
-        panel.removeAttribute('hidden');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('cew-nav-lock');
-      } else if (!root.classList.contains('is-open')) {
-        panel.setAttribute('hidden', '');
-      }
-    });
-  }
-
-  function boot() {
-    document.querySelectorAll('.cew-nav').forEach(initNavbar);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-
-  // Re-init after Elementor preview / frontend render
-  window.addEventListener('elementor/frontend/init', function () {
-    if (window.elementorFrontend && elementorFrontend.hooks) {
-      elementorFrontend.hooks.addAction('frontend/element_ready/cew_navbar.default', function ($scope) {
-        var root = $scope[0] ? $scope[0].querySelector('.cew-nav') : null;
-        if (root) {
-          delete root.dataset.cewNavReady;
-          initNavbar(root);
-        }
-      });
+    // Tap outside closes
+    if (isMobile() && !event.target.closest('.cew-nav')) {
+      closeAll();
     }
   });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    var openNav = document.querySelector('.cew-nav.is-open');
+    if (!openNav) return;
+    setOpen(openNav, false);
+    var toggle = openNav.querySelector('.cew-nav__toggle');
+    if (toggle) toggle.focus();
+  });
+
+  window.addEventListener('resize', function () {
+    if (!isMobile()) {
+      closeAll();
+      document.body.classList.remove('cew-nav-lock');
+    }
+  });
+
+  // Elementor frontend handler (preview + live)
+  function bindElementor() {
+    if (!window.elementorFrontend || !elementorFrontend.hooks) return;
+    elementorFrontend.hooks.addAction(
+      'frontend/element_ready/cew_navbar.default',
+      function ($scope) {
+        var root = $scope[0] && $scope[0].querySelector
+          ? $scope[0].querySelector('.cew-nav')
+          : null;
+        if (root) setOpen(root, false);
+      }
+    );
+  }
+
+  if (window.elementorFrontend && elementorFrontend.hooks) {
+    bindElementor();
+  } else {
+    window.addEventListener('elementor/frontend/init', bindElementor);
+  }
 })();
