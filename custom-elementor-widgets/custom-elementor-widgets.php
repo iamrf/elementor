@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.0.0
+ * Version: 1.1.0
  * Text Domain: custom-ew
  */
 
@@ -21,7 +21,7 @@ function cew_enqueue_styles() {
         'cew-widgets-style',
         plugins_url( 'assets/css/widgets.css', __FILE__ ),
         [ 'vazirmatn-font' ],
-        '1.0.0'
+        '1.1.0'
     );
 }
 add_action( 'wp_enqueue_scripts', 'cew_enqueue_styles' );
@@ -42,6 +42,9 @@ add_action( 'elementor/elements/categories_registered', 'cew_add_widget_categori
 // ثبت ویجت‌ها
 function cew_register_widgets( $widgets_manager ) {
     require_once( __DIR__ . '/widgets/hero-card.php' );
+    require_once( __DIR__ . '/widgets/home-hero.php' );
+
     $widgets_manager->register( new \CEW_Hero_Card_Widget() );
+    $widgets_manager->register( new \CEW_Home_Hero_Widget() );
 }
 add_action( 'elementor/widgets/register', 'cew_register_widgets' );
