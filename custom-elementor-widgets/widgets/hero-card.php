@@ -19,6 +19,10 @@ class CEW_Hero_Card_Widget extends \Elementor\Widget_Base {
         return [ 'custom-rtl-widgets' ];
     }
 
+    public function get_style_depends() {
+        return [ 'cew-widgets-style' ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             'content_section',
@@ -77,6 +81,19 @@ class CEW_Hero_Card_Widget extends \Elementor\Widget_Base {
             <a href="<?php echo $url; ?>" class="cew-card__btn">
                 <?php echo esc_html( $settings['button_text'] ); ?>
             </a>
+        </div>
+        <?php
+    }
+
+    protected function content_template() {
+        ?>
+        <#
+        var url = ( settings.button_link && settings.button_link.url ) ? settings.button_link.url : '#';
+        #>
+        <div class="cew-card" dir="rtl">
+            <h3 class="cew-card__title">{{{ settings.title }}}</h3>
+            <p class="cew-card__desc">{{{ settings.description }}}</p>
+            <a href="{{{ url }}}" class="cew-card__btn">{{{ settings.button_text }}}</a>
         </div>
         <?php
     }

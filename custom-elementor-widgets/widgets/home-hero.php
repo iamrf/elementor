@@ -23,6 +23,10 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
         return [ 'hero', 'banner', 'home', 'هیرو', 'بنر' ];
     }
 
+    public function get_style_depends() {
+        return [ 'cew-widgets-style' ];
+    }
+
     protected function register_controls() {
 
         /* ── محتوا ── */
@@ -247,6 +251,47 @@ class CEW_Home_Hero_Widget extends \Elementor\Widget_Base {
                             <?php echo esc_html( $settings['secondary_text'] ); ?>
                         </a>
                     <?php endif; ?>
+                </div>
+            </div>
+        </section>
+        <?php
+    }
+
+    protected function content_template() {
+        ?>
+        <#
+        var bgUrl = ( settings.background_image && settings.background_image.url ) ? settings.background_image.url : '';
+        var minHeight = settings.min_height || 'tall';
+        var opacity = ( settings.overlay_opacity && settings.overlay_opacity.size !== undefined ) ? settings.overlay_opacity.size : 0.62;
+        var accent = settings.accent_color || '#fb4f14';
+        var primaryUrl = ( settings.primary_link && settings.primary_link.url ) ? settings.primary_link.url : '#';
+        var secondaryUrl = ( settings.secondary_link && settings.secondary_link.url ) ? settings.secondary_link.url : '#';
+        var showSecondary = settings.show_secondary === 'yes';
+        var styleVars = '--cew-hero-overlay:' + opacity + ';--cew-hero-accent:' + accent + ';';
+        if ( bgUrl ) {
+            styleVars += '--cew-hero-bg:url(' + bgUrl + ');';
+        }
+        #>
+        <section class="cew-hero cew-hero--{{{ minHeight }}}" dir="rtl" style="{{{ styleVars }}}">
+            <div class="cew-hero__media" aria-hidden="true"></div>
+            <div class="cew-hero__veil" aria-hidden="true"></div>
+            <div class="cew-hero__inner">
+                <# if ( settings.brand ) { #>
+                    <p class="cew-hero__brand">{{{ settings.brand }}}</p>
+                <# } #>
+                <# if ( settings.headline ) { #>
+                    <h1 class="cew-hero__title">{{{ settings.headline }}}</h1>
+                <# } #>
+                <# if ( settings.description ) { #>
+                    <p class="cew-hero__desc">{{{ settings.description }}}</p>
+                <# } #>
+                <div class="cew-hero__actions">
+                    <# if ( settings.primary_text ) { #>
+                        <a class="cew-hero__btn cew-hero__btn--primary" href="{{{ primaryUrl }}}">{{{ settings.primary_text }}}</a>
+                    <# } #>
+                    <# if ( showSecondary && settings.secondary_text ) { #>
+                        <a class="cew-hero__btn cew-hero__btn--ghost" href="{{{ secondaryUrl }}}">{{{ settings.secondary_text }}}</a>
+                    <# } #>
                 </div>
             </div>
         </section>

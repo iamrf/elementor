@@ -116,7 +116,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
-    animation: cew-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    opacity: 1;
+    animation: cew-hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .cew-hero__brand {
@@ -251,6 +252,16 @@
     }
 }
 
+/* Elementor editor/preview: never leave content invisible */
+.elementor-editor-active .cew-hero__media,
+.elementor-editor-active .cew-hero__inner,
+.elementor-editor-preview .cew-hero__media,
+.elementor-editor-preview .cew-hero__inner {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .cew-hero__media,
     .cew-hero__inner {
@@ -283,5 +294,328 @@
     }
     to {
         transform: scale(1);
+    }
+}
+
+/* ═══════════════════════════════════════
+   Navbar — clean, RTL, mobile-first
+   ═══════════════════════════════════════ */
+
+.cew-nav {
+    --cew-nav-accent: #fb4f14;
+    --cew-nav-ink: #0a1628;
+    --cew-nav-muted: #4b5563;
+    --cew-nav-surface: rgba(255, 255, 255, 0.92);
+    --cew-nav-line: rgba(10, 22, 40, 0.08);
+
+    position: relative;
+    z-index: 100;
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    color: var(--cew-nav-ink);
+    background: var(--cew-nav-surface);
+    border-block-end: 1px solid var(--cew-nav-line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.cew-nav--sticky {
+    position: sticky;
+    inset-block-start: 0;
+}
+
+.cew-nav__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: min(100%, 72rem);
+    margin-inline: auto;
+    padding-block: 0.85rem;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    min-block-size: 4rem;
+}
+
+.cew-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--cew-nav-ink);
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.cew-nav__brand:hover {
+    color: var(--cew-nav-ink);
+}
+
+.cew-nav__logo {
+    display: block;
+    block-size: 2rem;
+    inline-size: auto;
+    object-fit: contain;
+}
+
+.cew-nav__brand-text {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.cew-nav__toggle {
+    display: none;
+    position: relative;
+    z-index: 2;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--cew-nav-line);
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    color: var(--cew-nav-ink);
+}
+
+.cew-nav__toggle:focus-visible {
+    outline: 2px solid var(--cew-nav-accent);
+    outline-offset: 2px;
+}
+
+.cew-nav__toggle-lines,
+.cew-nav__toggle-lines::before,
+.cew-nav__toggle-lines::after {
+    display: block;
+    inline-size: 1.15rem;
+    block-size: 2px;
+    margin-inline: auto;
+    border-radius: 999px;
+    background: currentColor;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cew-nav__toggle-lines {
+    position: relative;
+}
+
+.cew-nav__toggle-lines::before,
+.cew-nav__toggle-lines::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+}
+
+.cew-nav__toggle-lines::before {
+    transform: translateY(-6px);
+}
+
+.cew-nav__toggle-lines::after {
+    transform: translateY(6px);
+}
+
+.cew-nav.is-open .cew-nav__toggle-lines {
+    background: transparent;
+}
+
+.cew-nav.is-open .cew-nav__toggle-lines::before {
+    transform: rotate(45deg);
+}
+
+.cew-nav.is-open .cew-nav__toggle-lines::after {
+    transform: rotate(-45deg);
+}
+
+.cew-nav__panel {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.cew-nav__links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cew-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.5rem;
+    padding-block: 0.35rem;
+    padding-inline: 0.85rem;
+    border-radius: 8px;
+    color: var(--cew-nav-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cew-nav__link:hover,
+.cew-nav__link:focus-visible {
+    color: var(--cew-nav-ink);
+    background: rgba(10, 22, 40, 0.04);
+}
+
+.cew-nav__link:focus-visible {
+    outline: 2px solid var(--cew-nav-accent);
+    outline-offset: 2px;
+}
+
+.cew-nav__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.6rem;
+    padding-block: 0.55rem;
+    padding-inline: 1.1rem;
+    border-radius: 10px;
+    background: var(--cew-nav-accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.cew-nav__cta:hover {
+    color: #ffffff;
+    filter: brightness(1.05);
+}
+
+.cew-nav__cta:focus-visible {
+    outline: 2px solid var(--cew-nav-ink);
+    outline-offset: 2px;
+}
+
+body.cew-nav-lock {
+    overflow: hidden;
+}
+
+/* Tablet / mobile drawer */
+@media (max-width: 900px) {
+    .cew-nav__toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cew-nav__panel {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 1.25rem;
+        padding-block: 5.5rem 2rem;
+        padding-inline: clamp(1.25rem, 5vw, 2rem);
+        background: #ffffff;
+        transform: translateY(-0.5rem);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            opacity 0.2s ease,
+            transform 0.2s ease,
+            visibility 0.2s ease;
+    }
+
+    .cew-nav.is-open .cew-nav__panel {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+    }
+
+    .cew-nav__panel[hidden] {
+        display: none !important;
+    }
+
+    .cew-nav__links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        width: 100%;
+    }
+
+    .cew-nav__link {
+        min-block-size: 3rem;
+        padding-inline: 1rem;
+        font-size: 1.05rem;
+        color: var(--cew-nav-ink);
+        border: 1px solid transparent;
+    }
+
+    .cew-nav__cta {
+        width: 100%;
+        min-block-size: 3.1rem;
+        margin-block-start: 0.5rem;
+    }
+}
+
+/* Editor: always show nav panel so layout is editable */
+.elementor-editor-active .cew-nav__panel,
+.elementor-editor-preview .cew-nav__panel {
+    position: static !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+.elementor-editor-active .cew-nav__toggle,
+.elementor-editor-preview .cew-nav__toggle {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .elementor-editor-active .cew-nav__panel,
+    .elementor-editor-preview .cew-nav__panel {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+
+    .elementor-editor-active .cew-nav__links,
+    .elementor-editor-preview .cew-nav__links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .elementor-editor-active .cew-nav__cta,
+    .elementor-editor-preview .cew-nav__cta {
+        width: auto;
+        min-block-size: 2.6rem;
+        margin-block-start: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cew-nav__panel,
+    .cew-nav__toggle-lines,
+    .cew-nav__toggle-lines::before,
+    .cew-nav__toggle-lines::after {
+        transition: none;
+    }
+
+    .cew-nav__cta:hover {
+        transform: none;
     }
 }

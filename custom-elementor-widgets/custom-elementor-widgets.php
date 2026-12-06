@@ -2,30 +2,59 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.1.0
+ * Version: 1.2.0
  * Text Domain: custom-ew
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// لود کردن فونت وزیرمتن و استایل اختصاصی ویجت‌ها
-function cew_enqueue_styles() {
-    wp_enqueue_style(
+define( 'CEW_VERSION', '1.2.0' );
+define( 'CEW_PATH', plugin_dir_path( __FILE__ ) );
+define( 'CEW_URL', plugin_dir_url( __FILE__ ) );
+
+/**
+ * Register assets so Elementor can load them in editor + preview via get_style_depends / get_script_depends.
+ */
+function cew_register_assets() {
+    wp_register_style(
         'vazirmatn-font',
         'https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css',
         [],
         '33.003'
     );
 
-    wp_enqueue_style(
+    wp_register_style(
         'cew-widgets-style',
-        plugins_url( 'assets/css/widgets.css', __FILE__ ),
+        CEW_URL . 'assets/css/widgets.css',
         [ 'vazirmatn-font' ],
-        '1.1.0'
+        CEW_VERSION
+    );
+
+    wp_register_script(
+        'cew-widgets-script',
+        CEW_URL . 'assets/js/widgets.js',
+        [],
+        CEW_VERSION,
+        true
     );
 }
-add_action( 'wp_enqueue_scripts', 'cew_enqueue_styles' );
-add_action( 'elementor/editor/after_enqueue_styles', 'cew_enqueue_styles' );
+add_action( 'wp_enqueue_scripts', 'cew_register_assets', 5 );
+add_action( 'elementor/editor/before_enqueue_scripts', 'cew_register_assets', 5 );
+add_action( 'elementor/preview/enqueue_styles', 'cew_register_assets', 5 );
+
+/**
+ * Always enqueue in frontend + Elementor preview iframe + editor chrome.
+ */
+function cew_enqueue_assets() {
+    cew_register_assets();
+    wp_enqueue_style( 'vazirmatn-font' );
+    wp_enqueue_style( 'cew-widgets-style' );
+    wp_enqueue_script( 'cew-widgets-script' );
+}
+add_action( 'wp_enqueue_scripts', 'cew_enqueue_assets' );
+add_action( 'elementor/preview/enqueue_styles', 'cew_enqueue_assets' );
+add_action( 'elementor/frontend/after_enqueue_styles', 'cew_enqueue_assets' );
+add_action( 'elementor/editor/after_enqueue_styles', 'cew_enqueue_assets' );
 
 // ثبت دسته‌بندی اختصاصی در پنل المنتور
 function cew_add_widget_categories( $elements_manager ) {
@@ -41,10 +70,12 @@ add_action( 'elementor/elements/categories_registered', 'cew_add_widget_categori
 
 // ثبت ویجت‌ها
 function cew_register_widgets( $widgets_manager ) {
-    require_once( __DIR__ . '/widgets/hero-card.php' );
-    require_once( __DIR__ . '/widgets/home-hero.php' );
+    require_once CEW_PATH . 'widgets/hero-card.php';
+    require_once CEW_PATH . 'widgets/home-hero.php';
+    require_once CEW_PATH . 'widgets/navbar.php';
 
     $widgets_manager->register( new \CEW_Hero_Card_Widget() );
     $widgets_manager->register( new \CEW_Home_Hero_Widget() );
+    $widgets_manager->register( new \CEW_Navbar_Widget() );
 }
 add_action( 'elementor/widgets/register', 'cew_register_widgets' );
