@@ -1,0 +1,5 @@
+- Target environment: WordPress Elementor Custom Widgets (PHP 8+, Elementor 3.20+).
+- Always extend `\Elementor\Widget_Base` and register new widgets in `custom-elementor-widgets.php`.
+- All UI text, controls, and defaults must be in Persian (Farsi) with `dir="rtl"`.
+- Use `Vazirmatn` font-family and CSS Logical Properties (`margin-inline`, `padding-block`, `text-align: start`) instead of `left`/`right`.
+- Escape all outputs (`esc_html`, `esc_url`, `wp_kses_post`).
