@@ -1,0 +1,38 @@
+---
+description: Always update README.md after plugin or docs-relevant code changes
+alwaysApply: true
+---
+
+# Keep README in sync
+
+After **every** change that affects how this project works, update `custom-elementor-widgets/README.md` in the **same** change set. Do not leave README updates for a later commit unless the user explicitly says to skip docs.
+
+## When README must be updated
+
+- New / renamed / removed widget
+- Changed Elementor controls (Content or Style)
+- Helper API changes in `includes/helpers.php`
+- Palette / `CEW_COLOR_*` / CSS `:root` token changes
+- Asset handles, enqueue hooks, or JS behavior
+- Install, version (`CEW_VERSION` / plugin header), or HOW TO workflow changes
+- New conventions in `.cursorrules`
+
+## What to update in README
+
+- Version table + Changelog notes (when version bumps)
+- Project structure
+- Widget reference tables
+- Design system tokens
+- HOW TO sections if steps changed
+- Helper API / Assets tables
+
+## When README can stay untouched
+
+- Typos or pure refactors with identical public behavior
+- `.DS_Store` or other non-product files
+
+## Checklist before finishing a task
+
+1. Diff what changed for users/devs
+2. Patch README sections that would otherwise be wrong or incomplete
+3. If you bumped `CEW_VERSION`, mirror it in the README version table and changelog
