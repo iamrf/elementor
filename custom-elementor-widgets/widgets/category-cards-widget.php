@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /**
- * Category grid with notch arrow CTAs.
+ * Category grid — elegant industrial showroom tiles.
  */
 class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
 
@@ -107,7 +107,7 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
                 'label'   => 'تصویر',
                 'type'    => \Elementor\Controls_Manager::MEDIA,
                 'default' => [
-                    'url' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80',
+                    'url' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80',
                 ],
             ] )
         );
@@ -118,6 +118,16 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
                 'label'   => 'عنوان دسته',
                 'type'    => \Elementor\Controls_Manager::TEXT,
                 'default' => 'کلید و پریز',
+            ] )
+        );
+
+        $repeater->add_control(
+            'subtitle',
+            cew_with_dynamic( [
+                'label'       => 'زیرعنوان (اختیاری)',
+                'type'        => \Elementor\Controls_Manager::TEXT,
+                'default'     => '',
+                'placeholder' => 'مثلاً ۴۸ محصول',
             ] )
         );
 
@@ -139,24 +149,29 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
                 'fields'      => $repeater->get_controls(),
                 'default'     => [
                     [
-                        'title' => 'تابلو برق',
-                        'image' => [ 'url' => 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80' ],
+                        'title'    => 'تابلو برق',
+                        'subtitle' => 'تجهیزات تابلویی',
+                        'image'    => [ 'url' => 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80' ],
                     ],
                     [
-                        'title' => 'کابل و سیم',
-                        'image' => [ 'url' => 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80' ],
+                        'title'    => 'کابل و سیم',
+                        'subtitle' => 'افشان و خشک',
+                        'image'    => [ 'url' => 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80' ],
                     ],
                     [
-                        'title' => 'روشنایی صنعتی',
-                        'image' => [ 'url' => 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80' ],
+                        'title'    => 'روشنایی صنعتی',
+                        'subtitle' => 'LED و پروژکتور',
+                        'image'    => [ 'url' => 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80' ],
                     ],
                     [
-                        'title' => 'اتوماسیون',
-                        'image' => [ 'url' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80' ],
+                        'title'    => 'اتوماسیون',
+                        'subtitle' => 'کنترل و درایو',
+                        'image'    => [ 'url' => 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80' ],
                     ],
                     [
-                        'title' => 'ابزار اندازه‌گیری',
-                        'image' => [ 'url' => 'https://images.unsplash.com/photo-1581092162384-89877c1daf66?auto=format&fit=crop&w=600&q=80' ],
+                        'title'    => 'ابزار اندازه‌گیری',
+                        'subtitle' => 'مولتی‌متر و کلمپ',
+                        'image'    => [ 'url' => 'https://images.unsplash.com/photo-1581092162384-89877c1daf66?auto=format&fit=crop&w=800&q=80' ],
                     ],
                 ],
                 'title_field' => '{{{ title }}}',
@@ -173,8 +188,9 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
             ]
         );
 
-        cew_register_gui_text_style( $this, 'title', 'عنوان', '{{WRAPPER}} .cew-cats__title', CEW_COLOR_ALMAS_NAVY );
+        cew_register_gui_text_style( $this, 'title', 'عنوان بخش', '{{WRAPPER}} .cew-cats__title', CEW_COLOR_ALMAS_NAVY );
         cew_register_gui_text_style( $this, 'card_title', 'عنوان کارت', '{{WRAPPER}} .cew-cats__card-title', CEW_COLOR_WHITE );
+        cew_register_gui_text_style( $this, 'card_sub', 'زیرعنوان کارت', '{{WRAPPER}} .cew-cats__card-sub', CEW_COLOR_WHITE );
         cew_register_gui_radius( $this, 'card', '{{WRAPPER}} .cew-cats__card', 'گردی کارت' );
 
         $this->add_control(
@@ -183,6 +199,19 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
                 [ 'label' => 'رنگ دکمه فلش' ],
                 cew_palette_color_args( '--cew-cats-arrow', '{{WRAPPER}} .cew-cats', CEW_COLOR_ALMAS_ORANGE )
             )
+        );
+
+        $this->add_responsive_control(
+            'card_min_height',
+            [
+                'label'      => 'حداقل ارتفاع کارت',
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range'      => [ 'px' => [ 'min' => 200, 'max' => 420 ] ],
+                'selectors'  => [
+                    '{{WRAPPER}} .cew-cats__card' => 'min-block-size: {{SIZE}}{{UNIT}};',
+                ],
+            ]
         );
 
         $this->end_controls_section();
@@ -225,17 +254,29 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
                     <?php foreach ( $cats as $index => $cat ) :
                         $img = ! empty( $cat['image']['url'] ) ? esc_url( $cat['image']['url'] ) : '';
                         $title_key = 'categories.' . $index . '.title';
+                        $sub_key   = 'categories.' . $index . '.subtitle';
                         $this->add_render_attribute( $title_key, 'class', 'cew-cats__card-title' );
+                        $this->add_render_attribute( $sub_key, 'class', 'cew-cats__card-sub' );
                         $this->add_inline_editing_attributes( $title_key, 'none' );
+                        $this->add_inline_editing_attributes( $sub_key, 'none' );
                         ?>
                         <a class="cew-cats__card" <?php echo cew_link_attrs( $cat['link'] ?? [] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $img ? ' style="--cew-cats-bg:url(' . esc_url( $img ) . ')"' : ''; ?>>
                             <span class="cew-cats__card-media" aria-hidden="true"></span>
                             <span class="cew-cats__card-veil" aria-hidden="true"></span>
-                            <?php if ( ! empty( $cat['title'] ) ) : ?>
-                                <span <?php $this->print_render_attribute_string( $title_key ); ?>><?php echo esc_html( $cat['title'] ); ?></span>
-                            <?php endif; ?>
-                            <span class="cew-cats__notch" aria-hidden="true">
-                                <span class="cew-cats__arrow"><?php echo cew_icon_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                            <span class="cew-cats__card-glow" aria-hidden="true"></span>
+
+                            <span class="cew-cats__card-body">
+                                <?php if ( ! empty( $cat['title'] ) ) : ?>
+                                    <span <?php $this->print_render_attribute_string( $title_key ); ?>><?php echo esc_html( $cat['title'] ); ?></span>
+                                <?php endif; ?>
+                                <?php if ( ! empty( $cat['subtitle'] ) ) : ?>
+                                    <span <?php $this->print_render_attribute_string( $sub_key ); ?>><?php echo esc_html( $cat['subtitle'] ); ?></span>
+                                <?php endif; ?>
+                                <span class="cew-cats__card-rule" aria-hidden="true"></span>
+                            </span>
+
+                            <span class="cew-cats__cta" aria-hidden="true">
+                                <span class="cew-cats__cta-btn"><?php echo cew_icon_arrow(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
                             </span>
                         </a>
                     <?php endforeach; ?>
@@ -284,16 +325,28 @@ class CEW_Category_Cards_Widget extends \Elementor\Widget_Base {
                         var img = ( cat.image && cat.image.url ) ? cat.image.url : '';
                         var href = ( cat.link && cat.link.url ) ? cat.link.url : '#';
                         var titleKey = 'categories.' + index + '.title';
+                        var subKey = 'categories.' + index + '.subtitle';
                         view.addRenderAttribute( titleKey, 'class', 'cew-cats__card-title' );
+                        view.addRenderAttribute( subKey, 'class', 'cew-cats__card-sub' );
                         view.addInlineEditingAttributes( titleKey, 'none' );
+                        view.addInlineEditingAttributes( subKey, 'none' );
                     #>
                         <a class="cew-cats__card" href="{{{ href }}}"<# if ( img ) { #> style="--cew-cats-bg:url({{{ img }}})"<# } #>>
                             <span class="cew-cats__card-media" aria-hidden="true"></span>
                             <span class="cew-cats__card-veil" aria-hidden="true"></span>
-                            <# if ( cat.title ) { #>
-                                <span {{{ view.getRenderAttributeString( titleKey ) }}}>{{{ cat.title }}}</span>
-                            <# } #>
-                            <span class="cew-cats__notch" aria-hidden="true"><span class="cew-cats__arrow">{{{ arrowSvg }}}</span></span>
+                            <span class="cew-cats__card-glow" aria-hidden="true"></span>
+                            <span class="cew-cats__card-body">
+                                <# if ( cat.title ) { #>
+                                    <span {{{ view.getRenderAttributeString( titleKey ) }}}>{{{ cat.title }}}</span>
+                                <# } #>
+                                <# if ( cat.subtitle ) { #>
+                                    <span {{{ view.getRenderAttributeString( subKey ) }}}>{{{ cat.subtitle }}}</span>
+                                <# } #>
+                                <span class="cew-cats__card-rule" aria-hidden="true"></span>
+                            </span>
+                            <span class="cew-cats__cta" aria-hidden="true">
+                                <span class="cew-cats__cta-btn">{{{ arrowSvg }}}</span>
+                            </span>
                         </a>
                     <# } ); #>
                 </div>

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Plugin name** | Custom Elementor Widgets (RTL) |
-| **Version** | `1.5.0` |
+| **Version** | `1.5.1` |
 | **Text domain** | `custom-ew` |
 | **Requires** | WordPress 6+, PHP 8+, Elementor 3.20+ |
 | **Category in Elementor** | ویجت‌های اختصاصی (`custom-rtl-widgets`) |
@@ -272,9 +272,9 @@ Asymmetric 12-column bento grid (`20px` radius, `16px` gap) for industrial shop 
 | **File** | `widgets/category-cards-widget.php` |
 | **Icon** | `eicon-gallery-grid` |
 
-**Content**: split header (eyebrow + title | description + orange “view all” link) and a repeater of categories (image, title, link).  
-**Layout**: 5-column grid → 3 → 2 on smaller breakpoints.  
-**Card**: cover image, bottom gradient, title at bottom-start, physical bottom-left notch with circular orange arrow (`--cew-cats-arrow`).
+**Content**: split header (eyebrow + title | description + orange “view all” link) and a repeater of categories (image, title, optional subtitle, link).  
+**Layout**: 5-column showroom grid → 3 → 2; portrait `3 / 4` tiles with soft lift on hover.  
+**Card**: cinematic cover + veil, title + subtitle, expanding orange accent rule, CSS-mask corner bite with circular CTA (`--cew-cats-arrow`) that works on any page background. Style panel: typography, radius, arrow color, min-height.
 
 ---
 
@@ -602,9 +602,13 @@ Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueu
 
 Document notable changes here when you bump the version.
 
-### 1.5.0
+### 1.5.1
 
 - Current release in plugin header / `CEW_VERSION`
+- Redesigned `cew_category_cards` showroom tiles: portrait aspect, subtitle, accent rule, mask cutout CTA, refined hover/focus motion
+
+### 1.5.0
+
 - Added Almas shop widgets: Bento Hero, Brand Marquee, Category Cards, Product Slider, Trust Strip
 - Almas CSS/PHP palette tokens (`--almas-*` / `CEW_COLOR_ALMAS_*`)
 - Helpers: `cew_link_attrs`, `cew_highlight_text`, `cew_icon_arrow`, `cew_icon_play`
