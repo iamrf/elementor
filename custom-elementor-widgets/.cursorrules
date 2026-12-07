@@ -10,7 +10,9 @@
   - `--cew-surface` / `CEW_COLOR_SURFACE` (#f7f4ef), `--cew-surface-soft` / `CEW_COLOR_SOFT` (#f9f9f9)
   - `--cew-muted` / `CEW_COLOR_MUTED` (#4b5563), `--cew-line` / `CEW_COLOR_LINE` (#e5e7eb), `--cew-white` / `CEW_COLOR_WHITE` (#ffffff)
   - `--cew-on-dark` / `--cew-on-dark-muted` for text on dark heroes/footers
+  - Almas shop tokens (bento / catalog widgets): `--almas-orange` / `CEW_COLOR_ALMAS_ORANGE` (#F0721B), `--almas-blue` / `CEW_COLOR_ALMAS_BLUE` (#2255A4), `--almas-navy` / `CEW_COLOR_ALMAS_NAVY` (#121E2E), `--almas-bg` / `CEW_COLOR_ALMAS_BG` (#F4F6F9), `--almas-border` / `CEW_COLOR_ALMAS_BORDER` (#E2E8F0)
 - Color controls must use `cew_palette_color_args()` / `cew_gui_color_args()` from `includes/helpers.php` (`global => active`, `selectors` so the Elementor Style panel writes CSS live). Never hard-code hex in widget markup/CSS outside `:root`.
+- Shared helpers: `cew_link_attrs()`, `cew_highlight_text()`, `cew_icon_arrow()`, `cew_icon_play()` for URL attributes, title highlights, and inline SVGs.
 - Text / URL / MEDIA content controls should use `cew_with_dynamic()` so Elementor dynamic tags (site title, logo, current date, etc.) work.
 - Interactive widgets (navbar, etc.) must work via event delegation in `assets/js/widgets.js` so Elementor re-renders do not break clicks.
 

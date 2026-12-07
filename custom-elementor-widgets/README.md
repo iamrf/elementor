@@ -5,10 +5,11 @@
 | | |
 |---|---|
 | **Plugin name** | Custom Elementor Widgets (RTL) |
-| **Version** | `1.4.1` |
+| **Version** | `1.5.0` |
 | **Text domain** | `custom-ew` |
 | **Requires** | WordPress 6+, PHP 8+, Elementor 3.20+ |
 | **Category in Elementor** | ویجت‌های اختصاصی (`custom-rtl-widgets`) |
+| **Optional** | WooCommerce (for product slider query source) |
 
 ---
 
@@ -35,14 +36,15 @@
 
 ## Features
 
-- **Four production widgets**: Navbar, Home Hero, Hero Card, Footer
+- **Nine production widgets**: Navbar, Home Hero, Hero Card, Footer, plus Almas shop set (Bento Hero, Brand Marquee, Category Cards, Product Slider, Trust Strip)
 - **Full RTL** — `dir="rtl"`, CSS logical properties (`margin-inline`, `padding-block`, `text-align: start`)
 - **Vazirmatn** loaded from CDN for Persian typography
 - **Elementor GUI-first** — every user-facing field is editable in Content + Style panels
 - **Live canvas preview** via `content_template()` + inline editing
 - **Dynamic tags** on text / URL / media controls (`cew_with_dynamic()`)
-- **Unified palette** synced across CSS `:root`, PHP `CEW_COLOR_*`, and Elementor globals
-- **Mobile navbar** with event-delegation JS (survives Elementor re-renders)
+- **Unified palette** synced across CSS `:root`, PHP `CEW_COLOR_*`, and Elementor globals (includes Almas shop tokens)
+- **Mobile navbar** + product slider + video lightbox via event-delegation JS (survives Elementor re-renders)
+- **WooCommerce-ready** product slider (manual repeater fallback when Woo is inactive)
 
 ---
 
@@ -52,15 +54,20 @@
 custom-elementor-widgets/
 ├── custom-elementor-widgets.php   # Bootstrap: constants, assets, category, widget register
 ├── includes/
-│   └── helpers.php                # Shared Elementor control helpers
+│   └── helpers.php                # Shared Elementor control helpers + link/highlight/icons
 ├── widgets/
-│   ├── navbar.php                 # CEW_Navbar_Widget      → cew_navbar
-│   ├── home-hero.php              # CEW_Home_Hero_Widget   → cew_home_hero
-│   ├── hero-card.php              # CEW_Hero_Card_Widget   → cew_hero_card
-│   └── footer.php                 # CEW_Footer_Widget      → cew_footer
+│   ├── navbar.php                 # CEW_Navbar_Widget         → cew_navbar
+│   ├── home-hero.php              # CEW_Home_Hero_Widget      → cew_home_hero
+│   ├── hero-card.php              # CEW_Hero_Card_Widget      → cew_hero_card
+│   ├── footer.php                 # CEW_Footer_Widget         → cew_footer
+│   ├── bento-hero-widget.php      # CEW_Bento_Hero_Widget     → cew_bento_hero
+│   ├── brand-marquee-widget.php   # CEW_Brand_Marquee_Widget  → cew_brand_marquee
+│   ├── category-cards-widget.php  # CEW_Category_Cards_Widget → cew_category_cards
+│   ├── product-slider-widget.php  # CEW_Product_Slider_Widget → cew_product_slider
+│   └── trust-strip-widget.php     # CEW_Trust_Strip_Widget    → cew_trust_strip
 ├── assets/
-│   ├── css/widgets.css            # All widget styles + :root palette
-│   └── js/widgets.js              # Navbar mobile toggle (event delegation)
+│   ├── css/widgets.css            # All widget styles + :root palette (CEW + Almas)
+│   └── js/widgets.js              # Navbar, video lightbox, product slider
 ├── .cursorrules                   # AI / contributor coding rules
 └── README.md                      # This file
 ```
@@ -219,6 +226,94 @@ Use in grids for services, features, or product teasers.
 
 ---
 
+### 5. هیرو بنتو (`cew_bento_hero`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Bento_Hero_Widget` |
+| **File** | `widgets/bento-hero-widget.php` |
+| **Icon** | `eicon-gallery-grid` |
+| **Scripts** | `cew-widgets-script` (video lightbox) |
+
+Asymmetric 12-column bento grid (`20px` radius, `16px` gap) for industrial shop heroes.
+
+**Content (4 cards)**
+
+| Card | Controls |
+|------|----------|
+| راست / ویدیو | Image, video URL, title, subtitle, CTA text + link |
+| بالا / محصول | Product cutout image, title, description, orange CTA |
+| پایین وسط | Title, highlight word, subtitle, white CTA |
+| پایین چپ | Image, title, highlight word, card link |
+
+**Behavior**: circular blue play button opens a lightweight lightbox (YouTube / Vimeo / MP4).
+
+---
+
+### 6. مارکی برندها (`cew_brand_marquee`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Brand_Marquee_Widget` |
+| **File** | `widgets/brand-marquee-widget.php` |
+| **Icon** | `eicon-carousel` |
+
+**Content**: English eyebrow, Persian heading + blue highlight word, repeater of logos (image + optional URL + alt).  
+**Style**: typography, highlight color (`--cew-marquee-hl`), scroll speed.  
+**Look**: logos grayscale / `opacity: 0.6` → full color on hover; infinite CSS marquee (paused on hover / reduced-motion / editor).
+
+---
+
+### 7. کارت‌های دسته‌بندی (`cew_category_cards`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Category_Cards_Widget` |
+| **File** | `widgets/category-cards-widget.php` |
+| **Icon** | `eicon-gallery-grid` |
+
+**Content**: split header (eyebrow + title | description + orange “view all” link) and a repeater of categories (image, title, link).  
+**Layout**: 5-column grid → 3 → 2 on smaller breakpoints.  
+**Card**: cover image, bottom gradient, title at bottom-start, physical bottom-left notch with circular orange arrow (`--cew-cats-arrow`).
+
+---
+
+### 8. اسلایدر محصولات (`cew_product_slider`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Product_Slider_Widget` |
+| **File** | `widgets/product-slider-widget.php` |
+| **Icon** | `eicon-products` |
+| **Scripts** | `cew-widgets-script` (prev/next scroll) |
+
+**Content**
+
+| Control | Notes |
+|---------|--------|
+| هدر | Eyebrow, title, View All pill + link |
+| منبع داده | `manual` repeater **or** WooCommerce latest products (if Woo active) |
+| محصولات دستی | Image, title, spec, price, top-accent color, link |
+| تعداد ووکامرس | 1–24 when source = woo |
+
+**Card**: white surface, `16px` radius, thin top accent bar, centered image, bold title, muted spec, orange price.  
+**Nav**: bordered View All pill + circular prev/next (RTL-aware scroll).
+
+---
+
+### 9. نوار اعتماد (`cew_trust_strip`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Trust_Strip_Widget` |
+| **File** | `widgets/trust-strip-widget.php` |
+| **Icon** | `eicon-form-horizontal` |
+
+**Content**: repeater of Elementor icons + title + subtitle (default 4 trust features).  
+**Layout**: full-width Almas navy rounded bar → 4 white pill boxes (2-col / 1-col responsive). Icon on the start side, text on the end.
+
+---
+
 ## Design system (colors & typography)
 
 Keep these three layers in sync whenever you change a brand color:
@@ -237,6 +332,16 @@ Keep these three layers in sync whenever you change a brand color:
 | Muted | `--cew-muted` | `CEW_COLOR_MUTED` | `#4b5563` | CEW-Muted |
 | Line | `--cew-line` | `CEW_COLOR_LINE` | `#e5e7eb` | CEW-Line |
 | White | `--cew-white` | `CEW_COLOR_WHITE` | `#ffffff` | CEW-White |
+
+**Almas shop tokens** (bento / catalog widgets):
+
+| Token | CSS var | PHP constant | Hex |
+|-------|---------|--------------|-----|
+| Orange | `--almas-orange` | `CEW_COLOR_ALMAS_ORANGE` | `#F0721B` |
+| Blue | `--almas-blue` | `CEW_COLOR_ALMAS_BLUE` | `#2255A4` |
+| Navy | `--almas-navy` | `CEW_COLOR_ALMAS_NAVY` | `#121E2E` |
+| BG | `--almas-bg` | `CEW_COLOR_ALMAS_BG` | `#F4F6F9` |
+| Border | `--almas-border` | `CEW_COLOR_ALMAS_BORDER` | `#E2E8F0` |
 
 **On-dark text**: `--cew-on-dark`, `--cew-on-dark-muted`  
 **Font**: `--cew-font: 'Vazirmatn', sans-serif` (CDN face CSS registered as `vazirmatn-font`)
@@ -257,7 +362,7 @@ ln -s "$(pwd)/custom-elementor-widgets" /path/to/wp-content/plugins/custom-eleme
 
 1. WP Admin → **Plugins** → Activate **Custom Elementor Widgets (RTL)**  
 2. Confirm Elementor is active  
-3. Open Elementor editor → search «ناوبری»، «هیرو»، «کارت»، or «پابرگ»
+3. Open Elementor editor → search «ناوبری»، «هیرو»، «بنتو»، «برند»، «دسته»، «محصول»، or «اعتماد»
 
 ---
 
@@ -265,24 +370,34 @@ ln -s "$(pwd)/custom-elementor-widgets" /path/to/wp-content/plugins/custom-eleme
 
 Recommended canvas stack (top → bottom):
 
+**Industrial shop homepage (Almas)**
+
 1. **نوار ناوبری** — sticky, brand + menu + CTA  
-2. **هیرو صفحه اصلی** — full-bleed photo, brand, one headline, one sentence, primary (+ optional secondary) CTA  
-3. One or more **کارت معرفی** in a multi-column section for services  
-4. **پابرگ سایت** — brand, link columns, contact, social, copyright  
+2. **هیرو بنتو** — 4-card asymmetric grid + video lightbox  
+3. **مارکی برندها** — eyebrow + highlighted heading + logo strip  
+4. **کارت‌های دسته‌بندی** — header + 5 category image cards  
+5. **اسلایدر محصولات** — manual or WooCommerce latest products  
+6. **نوار اعتماد** — 4 trust pills on navy bar  
+7. **پابرگ سایت** — brand, link columns, contact, social, copyright  
+
+**Classic brand landing**
+
+1. Navbar → **هیرو صفحه اصلی** → **کارت معرفی** grid → Footer  
 
 **Theme Builder (optional but preferred for chrome)**
 
 1. Templates → Theme Builder → Header → add Navbar widget → display conditions: Entire Site  
 2. Same for Footer with Footer widget  
-3. Page template only contains Hero + Cards (+ other page sections)
+3. Page template only contains hero + shop sections  
 
 **Homepage content checklist**
 
 - [ ] Brand name matches site title / logo  
-- [ ] Hero image is edge-to-edge (widget handles full-bleed; avoid nesting inside padded cards)  
-- [ ] One primary CTA destination  
+- [ ] Bento / hero media filled; video URL opens lightbox  
+- [ ] One primary CTA destination per card / section  
+- [ ] Product slider source set (manual or Woo)  
 - [ ] Footer `{year}` / `{site}` copyright reads correctly after publish  
-- [ ] Mobile: open hamburger, navigate, Escape closes  
+- [ ] Mobile: navbar hamburger, category 2-col grid, product snap scroll 
 
 ---
 
@@ -435,6 +550,9 @@ Defined in `includes/helpers.php`:
 | `cew_register_gui_text_style( $widget, $id_prefix, $label, $selector, $default_color )` | Heading + optional color + typography group |
 | `cew_register_gui_padding( $widget, $id_prefix, $selector, $label )` | Responsive dimensions → padding |
 | `cew_register_gui_radius( $widget, $id_prefix, $selector, $label )` | Responsive dimensions → border-radius |
+| `cew_link_attrs( $link, $fallback )` | Escaped `href` + `target` / `rel` from Elementor URL control |
+| `cew_highlight_text( $title, $highlight, $class )` | Escape title and wrap first highlight match in a span |
+| `cew_icon_arrow()` / `cew_icon_play()` | Inline SVG icons for CTAs / video play |
 
 **Example — accent color on a root:**
 
@@ -468,9 +586,15 @@ cew_register_gui_text_style(
 |--------|--------|-------------|
 | `vazirmatn-font` | jsDelivr Vazirmatn v33.003 | Frontend, editor, preview |
 | `cew-widgets-style` | `assets/css/widgets.css` | Same (depends on font) |
-| `cew-widgets-script` | `assets/js/widgets.js` | Frontend + editor/preview; required by navbar via `get_script_depends()` |
+| `cew-widgets-script` | `assets/js/widgets.js` | Frontend + editor/preview; required by navbar, bento hero, product slider via `get_script_depends()` |
 
 Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueue_scripts`, and `elementor/preview/enqueue_styles`. Enqueue hooks cover frontend, preview, and editor chrome.
+
+**JS behaviors in `widgets.js`**
+
+- Navbar mobile toggle (delegated)
+- Bento video lightbox (YouTube / Vimeo / MP4)
+- Product slider prev/next scroll (RTL-aware)
 
 ---
 
@@ -478,9 +602,16 @@ Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueu
 
 Document notable changes here when you bump the version.
 
-### 1.4.1
+### 1.5.0
 
 - Current release in plugin header / `CEW_VERSION`
+- Added Almas shop widgets: Bento Hero, Brand Marquee, Category Cards, Product Slider, Trust Strip
+- Almas CSS/PHP palette tokens (`--almas-*` / `CEW_COLOR_ALMAS_*`)
+- Helpers: `cew_link_attrs`, `cew_highlight_text`, `cew_icon_arrow`, `cew_icon_play`
+- JS: video lightbox + product slider navigation
+
+### 1.4.1
+
 - Widgets: Navbar, Home Hero, Hero Card, Footer
 - Shared helpers, unified palette, Vazirmatn, RTL-first CSS
 - Navbar mobile menu via delegated events

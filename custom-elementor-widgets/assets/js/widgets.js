@@ -29,7 +29,7 @@
     });
   }
 
-  // Event delegation — works even if Elementor re-renders the widget
+  /* ── Navbar (event delegation) ── */
   document.addEventListener('click', function (event) {
     var toggle = event.target.closest('.cew-nav__toggle');
     if (toggle) {
@@ -48,7 +48,6 @@
       return;
     }
 
-    // Tap outside closes
     if (isMobile() && !event.target.closest('.cew-nav')) {
       closeAll();
     }
@@ -57,10 +56,12 @@
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
     var openNav = document.querySelector('.cew-nav.is-open');
-    if (!openNav) return;
-    setOpen(openNav, false);
-    var toggle = openNav.querySelector('.cew-nav__toggle');
-    if (toggle) toggle.focus();
+    if (openNav) {
+      setOpen(openNav, false);
+      var navToggle = openNav.querySelector('.cew-nav__toggle');
+      if (navToggle) navToggle.focus();
+    }
+    closeVideoLightbox();
   });
 
   window.addEventListener('resize', function () {
@@ -70,9 +71,121 @@
     }
   });
 
-  // Elementor frontend handler (preview + live)
+  /* ── Video lightbox ── */
+  var lightboxEl = null;
+
+  function youtubeEmbed(url) {
+    var m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/i);
+    return m ? 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0' : '';
+  }
+
+  function vimeoEmbed(url) {
+    var m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+    return m ? 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1' : '';
+  }
+
+  function ensureLightbox() {
+    if (lightboxEl) return lightboxEl;
+    lightboxEl = document.createElement('div');
+    lightboxEl.className = 'cew-video-lightbox';
+    lightboxEl.hidden = true;
+    lightboxEl.setAttribute('role', 'dialog');
+    lightboxEl.setAttribute('aria-modal', 'true');
+    lightboxEl.innerHTML =
+      '<div class="cew-video-lightbox__dialog">' +
+      '<button type="button" class="cew-video-lightbox__close" aria-label="بستن">&times;</button>' +
+      '<div class="cew-video-lightbox__stage"></div>' +
+      '</div>';
+    document.body.appendChild(lightboxEl);
+
+    lightboxEl.addEventListener('click', function (event) {
+      if (
+        event.target === lightboxEl ||
+        event.target.closest('.cew-video-lightbox__close')
+      ) {
+        closeVideoLightbox();
+      }
+    });
+
+    return lightboxEl;
+  }
+
+  function openVideoLightbox(url) {
+    if (!url) return;
+    var box = ensureLightbox();
+    var stage = box.querySelector('.cew-video-lightbox__stage');
+    if (!stage) return;
+
+    var yt = youtubeEmbed(url);
+    var vim = vimeoEmbed(url);
+    stage.innerHTML = '';
+
+    if (yt || vim) {
+      var iframe = document.createElement('iframe');
+      iframe.className = 'cew-video-lightbox__frame';
+      iframe.src = yt || vim;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.title = 'ویدیو';
+      stage.appendChild(iframe);
+    } else {
+      var video = document.createElement('video');
+      video.className = 'cew-video-lightbox__video';
+      video.src = url;
+      video.controls = true;
+      video.autoplay = true;
+      stage.appendChild(video);
+    }
+
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = box.querySelector('.cew-video-lightbox__close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeVideoLightbox() {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    var stage = lightboxEl.querySelector('.cew-video-lightbox__stage');
+    if (stage) stage.innerHTML = '';
+    lightboxEl.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function (event) {
+    var play = event.target.closest('[data-cew-video]');
+    if (!play) return;
+    event.preventDefault();
+    openVideoLightbox(play.getAttribute('data-cew-video'));
+  });
+
+  /* ── Product slider ── */
+  function scrollSlider(root, dir) {
+    var track = root.querySelector('[data-cew-pslider-track]');
+    if (!track) return;
+    var card = track.querySelector('.cew-pslider__card');
+    var amount = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+    var rtl = getComputedStyle(track).direction === 'rtl';
+    // "next" reveals cards toward inline-end; invert delta under RTL scrollLeft
+    var sign = dir === 'next' ? 1 : -1;
+    if (rtl) sign = -sign;
+    track.scrollBy({ left: sign * amount, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', function (event) {
+    var prev = event.target.closest('[data-cew-pslider-prev]');
+    var next = event.target.closest('[data-cew-pslider-next]');
+    if (!prev && !next) return;
+    var root = (prev || next).closest('[data-cew-pslider]');
+    if (!root) return;
+    event.preventDefault();
+    scrollSlider(root, next ? 'next' : 'prev');
+  });
+
+  /* ── Elementor hooks ── */
   function bindElementor() {
     if (!window.elementorFrontend || !elementorFrontend.hooks) return;
+
     elementorFrontend.hooks.addAction(
       'frontend/element_ready/cew_navbar.default',
       function ($scope) {

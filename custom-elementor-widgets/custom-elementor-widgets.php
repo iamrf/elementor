@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.4.1
+ * Version: 1.5.0
  * Text Domain: custom-ew
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'CEW_VERSION', '1.4.1' );
+define( 'CEW_VERSION', '1.5.0' );
 define( 'CEW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CEW_URL', plugin_dir_url( __FILE__ ) );
 
@@ -21,6 +21,13 @@ define( 'CEW_COLOR_SOFT', '#f9f9f9' );
 define( 'CEW_COLOR_MUTED', '#4b5563' );
 define( 'CEW_COLOR_LINE', '#e5e7eb' );
 define( 'CEW_COLOR_WHITE', '#ffffff' );
+
+/** Almas industrial shop palette (bento / catalog widgets). */
+define( 'CEW_COLOR_ALMAS_ORANGE', '#F0721B' );
+define( 'CEW_COLOR_ALMAS_BLUE', '#2255A4' );
+define( 'CEW_COLOR_ALMAS_NAVY', '#121E2E' );
+define( 'CEW_COLOR_ALMAS_BG', '#F4F6F9' );
+define( 'CEW_COLOR_ALMAS_BORDER', '#E2E8F0' );
 
 require_once CEW_PATH . 'includes/helpers.php';
 
@@ -89,10 +96,20 @@ function cew_register_widgets( $widgets_manager ) {
     require_once CEW_PATH . 'widgets/home-hero.php';
     require_once CEW_PATH . 'widgets/navbar.php';
     require_once CEW_PATH . 'widgets/footer.php';
+    require_once CEW_PATH . 'widgets/bento-hero-widget.php';
+    require_once CEW_PATH . 'widgets/brand-marquee-widget.php';
+    require_once CEW_PATH . 'widgets/category-cards-widget.php';
+    require_once CEW_PATH . 'widgets/product-slider-widget.php';
+    require_once CEW_PATH . 'widgets/trust-strip-widget.php';
 
     $widgets_manager->register( new \CEW_Hero_Card_Widget() );
     $widgets_manager->register( new \CEW_Home_Hero_Widget() );
     $widgets_manager->register( new \CEW_Navbar_Widget() );
     $widgets_manager->register( new \CEW_Footer_Widget() );
+    $widgets_manager->register( new \CEW_Bento_Hero_Widget() );
+    $widgets_manager->register( new \CEW_Brand_Marquee_Widget() );
+    $widgets_manager->register( new \CEW_Category_Cards_Widget() );
+    $widgets_manager->register( new \CEW_Product_Slider_Widget() );
+    $widgets_manager->register( new \CEW_Trust_Strip_Widget() );
 }
 add_action( 'elementor/widgets/register', 'cew_register_widgets' );
