@@ -177,7 +177,7 @@ class CEW_Product_Slider_Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'accent',
             [
-                'label'   => 'رنگ نوار بالا',
+                'label'   => 'رنگ تأکید کارت',
                 'type'    => \Elementor\Controls_Manager::COLOR,
                 'default' => CEW_COLOR_ALMAS_ORANGE,
                 'global'  => [ 'active' => true ],
@@ -246,8 +246,17 @@ class CEW_Product_Slider_Widget extends \Elementor\Widget_Base {
         );
 
         cew_register_gui_text_style( $this, 'title', 'عنوان بخش', '{{WRAPPER}} .cew-pslider__title', CEW_COLOR_ALMAS_NAVY );
+        cew_register_gui_text_style( $this, 'name', 'نام محصول', '{{WRAPPER}} .cew-pslider__name', CEW_COLOR_ALMAS_NAVY );
         cew_register_gui_text_style( $this, 'price', 'قیمت', '{{WRAPPER}} .cew-pslider__price', CEW_COLOR_ALMAS_ORANGE );
         cew_register_gui_radius( $this, 'card', '{{WRAPPER}} .cew-pslider__card', 'گردی کارت' );
+
+        $this->add_control(
+            'card_surface',
+            array_merge(
+                [ 'label' => 'پس‌زمینه کارت' ],
+                cew_palette_color_args( '--cew-pslider-card-bg', '{{WRAPPER}} .cew-pslider', CEW_COLOR_WHITE )
+            )
+        );
 
         $this->end_controls_section();
     }
@@ -359,41 +368,55 @@ class CEW_Product_Slider_Widget extends \Elementor\Widget_Base {
                             <article class="cew-pslider__card" style="--cew-pslider-accent:<?php echo esc_attr( $accent ); ?>">
                                 <a class="cew-pslider__card-link" <?php echo $href; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                                     <div class="cew-pslider__media">
+                                        <span class="cew-pslider__media-wash" aria-hidden="true"></span>
                                         <?php if ( ! empty( $p['image'] ) ) : ?>
                                             <img src="<?php echo esc_url( $p['image'] ); ?>" alt="" loading="lazy" decoding="async" />
                                         <?php endif; ?>
+                                        <span class="cew-pslider__accent" aria-hidden="true"></span>
                                     </div>
-                                    <?php if ( $is_manual ) :
-                                        $t_key = 'products.' . $index . '.title';
-                                        $s_key = 'products.' . $index . '.spec';
-                                        $p_key = 'products.' . $index . '.price';
-                                        $this->add_inline_editing_attributes( $t_key, 'none' );
-                                        $this->add_inline_editing_attributes( $s_key, 'none' );
-                                        $this->add_inline_editing_attributes( $p_key, 'none' );
-                                        $this->add_render_attribute( $t_key, 'class', 'cew-pslider__name' );
-                                        $this->add_render_attribute( $s_key, 'class', 'cew-pslider__spec' );
-                                        $this->add_render_attribute( $p_key, 'class', 'cew-pslider__price' );
-                                        ?>
-                                        <?php if ( $p['title'] ) : ?>
-                                            <h3 <?php $this->print_render_attribute_string( $t_key ); ?>><?php echo esc_html( $p['title'] ); ?></h3>
+                                    <div class="cew-pslider__body">
+                                        <?php if ( $is_manual ) :
+                                            $t_key = 'products.' . $index . '.title';
+                                            $s_key = 'products.' . $index . '.spec';
+                                            $p_key = 'products.' . $index . '.price';
+                                            $this->add_inline_editing_attributes( $t_key, 'none' );
+                                            $this->add_inline_editing_attributes( $s_key, 'none' );
+                                            $this->add_inline_editing_attributes( $p_key, 'none' );
+                                            $this->add_render_attribute( $t_key, 'class', 'cew-pslider__name' );
+                                            $this->add_render_attribute( $s_key, 'class', 'cew-pslider__spec' );
+                                            $this->add_render_attribute( $p_key, 'class', 'cew-pslider__price' );
+                                            ?>
+                                            <?php if ( $p['title'] ) : ?>
+                                                <h3 <?php $this->print_render_attribute_string( $t_key ); ?>><?php echo esc_html( $p['title'] ); ?></h3>
+                                            <?php endif; ?>
+                                            <?php if ( $p['spec'] ) : ?>
+                                                <p <?php $this->print_render_attribute_string( $s_key ); ?>><?php echo esc_html( $p['spec'] ); ?></p>
+                                            <?php endif; ?>
+                                            <div class="cew-pslider__meta">
+                                                <?php if ( $p['price'] ) : ?>
+                                                    <p <?php $this->print_render_attribute_string( $p_key ); ?>><?php echo esc_html( $p['price'] ); ?></p>
+                                                <?php else : ?>
+                                                    <span class="cew-pslider__price-spacer" aria-hidden="true"></span>
+                                                <?php endif; ?>
+                                                <span class="cew-pslider__go" aria-hidden="true"><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                                            </div>
+                                        <?php else : ?>
+                                            <?php if ( $p['title'] ) : ?>
+                                                <h3 class="cew-pslider__name"><?php echo esc_html( $p['title'] ); ?></h3>
+                                            <?php endif; ?>
+                                            <?php if ( $p['spec'] ) : ?>
+                                                <p class="cew-pslider__spec"><?php echo esc_html( $p['spec'] ); ?></p>
+                                            <?php endif; ?>
+                                            <div class="cew-pslider__meta">
+                                                <?php if ( $p['price'] ) : ?>
+                                                    <p class="cew-pslider__price"><?php echo esc_html( $p['price'] ); ?></p>
+                                                <?php else : ?>
+                                                    <span class="cew-pslider__price-spacer" aria-hidden="true"></span>
+                                                <?php endif; ?>
+                                                <span class="cew-pslider__go" aria-hidden="true"><?php echo $arrow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+                                            </div>
                                         <?php endif; ?>
-                                        <?php if ( $p['spec'] ) : ?>
-                                            <p <?php $this->print_render_attribute_string( $s_key ); ?>><?php echo esc_html( $p['spec'] ); ?></p>
-                                        <?php endif; ?>
-                                        <?php if ( $p['price'] ) : ?>
-                                            <p <?php $this->print_render_attribute_string( $p_key ); ?>><?php echo esc_html( $p['price'] ); ?></p>
-                                        <?php endif; ?>
-                                    <?php else : ?>
-                                        <?php if ( $p['title'] ) : ?>
-                                            <h3 class="cew-pslider__name"><?php echo esc_html( $p['title'] ); ?></h3>
-                                        <?php endif; ?>
-                                        <?php if ( $p['spec'] ) : ?>
-                                            <p class="cew-pslider__spec"><?php echo esc_html( $p['spec'] ); ?></p>
-                                        <?php endif; ?>
-                                        <?php if ( $p['price'] ) : ?>
-                                            <p class="cew-pslider__price"><?php echo esc_html( $p['price'] ); ?></p>
-                                        <?php endif; ?>
-                                    <?php endif; ?>
+                                    </div>
                                 </a>
                             </article>
                         <?php endforeach; ?>
@@ -457,11 +480,22 @@ class CEW_Product_Slider_Widget extends \Elementor\Widget_Base {
                             <article class="cew-pslider__card" style="--cew-pslider-accent:{{{ accent }}}">
                                 <a class="cew-pslider__card-link" href="{{{ href }}}">
                                     <div class="cew-pslider__media">
+                                        <span class="cew-pslider__media-wash" aria-hidden="true"></span>
                                         <# if ( img ) { #><img src="{{{ img }}}" alt="" /><# } #>
+                                        <span class="cew-pslider__accent" aria-hidden="true"></span>
                                     </div>
-                                    <# if ( p.title ) { #><h3 {{{ view.getRenderAttributeString( tKey ) }}}>{{{ p.title }}}</h3><# } #>
-                                    <# if ( p.spec ) { #><p {{{ view.getRenderAttributeString( sKey ) }}}>{{{ p.spec }}}</p><# } #>
-                                    <# if ( p.price ) { #><p {{{ view.getRenderAttributeString( pKey ) }}}>{{{ p.price }}}</p><# } #>
+                                    <div class="cew-pslider__body">
+                                        <# if ( p.title ) { #><h3 {{{ view.getRenderAttributeString( tKey ) }}}>{{{ p.title }}}</h3><# } #>
+                                        <# if ( p.spec ) { #><p {{{ view.getRenderAttributeString( sKey ) }}}>{{{ p.spec }}}</p><# } #>
+                                        <div class="cew-pslider__meta">
+                                            <# if ( p.price ) { #>
+                                                <p {{{ view.getRenderAttributeString( pKey ) }}}>{{{ p.price }}}</p>
+                                            <# } else { #>
+                                                <span class="cew-pslider__price-spacer" aria-hidden="true"></span>
+                                            <# } #>
+                                            <span class="cew-pslider__go" aria-hidden="true">{{{ arrowSvg }}}</span>
+                                        </div>
+                                    </div>
                                 </a>
                             </article>
                         <# } ); #>

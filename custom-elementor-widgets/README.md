@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Plugin name** | Custom Elementor Widgets (RTL) |
-| **Version** | `1.5.1` |
+| **Version** | `1.5.2` |
 | **Text domain** | `custom-ew` |
 | **Requires** | WordPress 6+, PHP 8+, Elementor 3.20+ |
 | **Category in Elementor** | ویجت‌های اختصاصی (`custom-rtl-widgets`) |
@@ -296,7 +296,7 @@ Asymmetric 12-column bento grid (`20px` radius, `16px` gap) for industrial shop 
 | محصولات دستی | Image, title, spec, price, top-accent color, link |
 | تعداد ووکامرس | 1–24 when source = woo |
 
-**Card**: white surface, `16px` radius, thin top accent bar, centered image, bold title, muted spec, orange price.  
+**Card**: catalog tile with soft media wash, accent dot, title, spec pill, price + circular go CTA; lift/hover motion. Style: surface color, typography, radius.  
 **Nav**: bordered View All pill + circular prev/next (RTL-aware scroll).
 
 ---
@@ -602,9 +602,13 @@ Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueu
 
 Document notable changes here when you bump the version.
 
-### 1.5.1
+### 1.5.2
 
 - Current release in plugin header / `CEW_VERSION`
+- Redesigned `cew_product_slider` catalog cards: media wash, accent dot, spec pill, price + go CTA, refined hover/focus
+
+### 1.5.1
+
 - Redesigned `cew_category_cards` showroom tiles: portrait aspect, subtitle, accent rule, mask cutout CTA, refined hover/focus motion
 
 ### 1.5.0

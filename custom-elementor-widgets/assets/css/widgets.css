@@ -1692,9 +1692,11 @@ body.cew-nav-lock {
 }
 
 /* ═══════════════════════════════════════
-   Product Slider
+   Product Slider — catalog cards
    ═══════════════════════════════════════ */
 .cew-pslider {
+    --cew-pslider-card-bg: var(--cew-white);
+
     font-family: var(--cew-font);
     direction: rtl;
     text-align: start;
@@ -1705,23 +1707,23 @@ body.cew-nav-lock {
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem 1.5rem;
-    margin-block-end: 1.35rem;
+    gap: 1rem 1.75rem;
+    margin-block-end: 1.5rem;
 }
 
 .cew-pslider__eyebrow {
-    margin: 0 0 0.35rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    margin: 0 0 0.4rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
     color: var(--cew-muted);
 }
 
 .cew-pslider__title {
     margin: 0;
-    font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
     font-weight: 800;
     color: var(--almas-navy);
+    line-height: 1.3;
 }
 
 .cew-pslider__header-end {
@@ -1734,7 +1736,7 @@ body.cew-nav-lock {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.55rem 1.15rem;
+    padding: 0.6rem 1.2rem;
     border: 1px solid var(--almas-border);
     border-radius: 999px;
     color: var(--almas-navy);
@@ -1742,12 +1744,22 @@ body.cew-nav-lock {
     font-size: 0.9rem;
     text-decoration: none;
     background: var(--cew-white);
-    transition: border-color 0.2s ease, color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .cew-pslider__view-all:hover {
-    border-color: var(--almas-orange);
+    border-color: color-mix(in srgb, var(--almas-orange) 55%, var(--almas-border));
     color: var(--almas-orange);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--almas-orange) 12%, transparent);
+}
+
+.cew-pslider__view-all:focus-visible {
+    outline: 2px solid var(--almas-orange);
+    outline-offset: 3px;
 }
 
 .cew-pslider__nav {
@@ -1765,31 +1777,43 @@ body.cew-nav-lock {
     background: var(--cew-white);
     color: var(--almas-navy);
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
 }
 
 .cew-pslider__nav-btn--next {
     transform: scaleX(-1);
 }
 
-.cew-pslider__nav-btn:hover,
-.cew-pslider__nav-btn:focus-visible {
+.cew-pslider__nav-btn:hover {
     border-color: var(--almas-blue);
     color: var(--almas-blue);
-    outline: none;
+    background: color-mix(in srgb, var(--almas-blue) 6%, var(--cew-white));
+}
+
+.cew-pslider__nav-btn:focus-visible {
+    outline: 2px solid var(--almas-blue);
+    outline-offset: 2px;
+    border-color: var(--almas-blue);
+    color: var(--almas-blue);
 }
 
 .cew-pslider__viewport {
     overflow: hidden;
+    margin-inline: -0.15rem;
+    padding-inline: 0.15rem;
 }
 
 .cew-pslider__track {
     display: flex;
-    gap: 1rem;
+    gap: 1.15rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-    padding-block-end: 0.35rem;
+    padding-block: 0.35rem 0.85rem;
     -ms-overflow-style: none;
     scrollbar-width: none;
 }
@@ -1801,70 +1825,188 @@ body.cew-nav-lock {
 .cew-pslider__card {
     --cew-pslider-accent: var(--almas-orange);
 
-    flex: 0 0 calc((100% - 3rem) / 4);
-    min-inline-size: 200px;
+    flex: 0 0 calc((100% - 3.45rem) / 4);
+    min-inline-size: 220px;
     scroll-snap-align: start;
-    background: var(--cew-white);
-    border: 1px solid var(--almas-border);
-    border-radius: 16px;
+    background: var(--cew-pslider-card-bg);
+    border: 1px solid color-mix(in srgb, var(--almas-border) 88%, var(--almas-navy));
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 1px 0 color-mix(in srgb, var(--almas-navy) 4%, transparent);
+    box-shadow:
+        0 1px 0 color-mix(in srgb, var(--almas-navy) 4%, transparent),
+        0 10px 28px color-mix(in srgb, var(--almas-navy) 6%, transparent);
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease,
+        border-color 0.25s ease;
 }
 
-.cew-pslider__card::before {
-    content: '';
-    display: block;
-    block-size: 3px;
-    background: var(--cew-pslider-accent);
+.cew-pslider__card:hover,
+.cew-pslider__card:focus-within {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--cew-pslider-accent) 35%, var(--almas-border));
+    box-shadow:
+        0 1px 0 color-mix(in srgb, var(--almas-navy) 3%, transparent),
+        0 18px 40px color-mix(in srgb, var(--almas-navy) 12%, transparent);
 }
 
 .cew-pslider__card-link {
     display: grid;
-    gap: 0.55rem;
-    padding: 1rem 1rem 1.15rem;
+    grid-template-rows: auto 1fr;
+    min-block-size: 100%;
     text-decoration: none;
     color: inherit;
+    outline: none;
+}
+
+.cew-pslider__card-link:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--cew-pslider-accent);
 }
 
 .cew-pslider__media {
+    position: relative;
+    isolation: isolate;
     display: grid;
     place-items: center;
-    min-block-size: 150px;
-    padding: 0.5rem;
+    min-block-size: 176px;
+    padding: 1.35rem 1.1rem 1.1rem;
+    overflow: hidden;
+    background: linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--almas-bg) 88%, var(--cew-pslider-accent)) 0%,
+        var(--almas-bg) 48%,
+        color-mix(in srgb, var(--almas-bg) 92%, var(--almas-navy)) 100%
+    );
+}
+
+.cew-pslider__media-wash {
+    position: absolute;
+    inset: 12% 18% auto;
+    z-index: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--cew-white) 85%, transparent) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
 }
 
 .cew-pslider__media img {
+    position: relative;
+    z-index: 1;
     max-inline-size: 100%;
-    max-block-size: 140px;
+    max-block-size: 132px;
     object-fit: contain;
+    filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--almas-navy) 18%, transparent));
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cew-pslider__card:hover .cew-pslider__media img,
+.cew-pslider__card:focus-within .cew-pslider__media img {
+    transform: scale(1.06) translateY(-2px);
+}
+
+.cew-pslider__accent {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0.9rem;
+    inset-inline-start: 0.9rem;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: var(--cew-pslider-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cew-pslider-accent) 18%, transparent);
+}
+
+.cew-pslider__body {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.45rem;
+    padding: 1rem 1.15rem 1.15rem;
+    background: var(--cew-pslider-card-bg);
 }
 
 .cew-pslider__name {
     margin: 0;
-    font-size: 1rem;
+    font-size: 1.02rem;
     font-weight: 800;
     color: var(--almas-navy);
     line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
 }
 
 .cew-pslider__spec {
     margin: 0;
-    font-size: 0.85rem;
+    justify-self: start;
+    max-inline-size: 100%;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--almas-bg) 88%, var(--cew-pslider-accent));
     color: var(--cew-muted);
-    line-height: 1.6;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cew-pslider__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--almas-border) 85%, transparent);
 }
 
 .cew-pslider__price {
-    margin: 0.15rem 0 0;
-    font-size: 1rem;
+    margin: 0;
+    font-size: 1.02rem;
     font-weight: 800;
     color: var(--almas-orange);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.cew-pslider__price-spacer {
+    flex: 1;
+}
+
+.cew-pslider__go {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.15rem;
+    block-size: 2.15rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--cew-pslider-accent) 12%, var(--almas-bg));
+    color: var(--cew-pslider-accent);
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.cew-pslider__card:hover .cew-pslider__go,
+.cew-pslider__card:focus-within .cew-pslider__go {
+    background: var(--cew-pslider-accent);
+    color: var(--cew-white);
+    transform: translateX(-3px);
 }
 
 .cew-pslider__editor-note {
     margin: 0;
     padding: 1rem 1.15rem;
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--almas-bg);
     color: var(--cew-muted);
     font-size: 0.92rem;
@@ -1872,19 +2014,44 @@ body.cew-nav-lock {
 
 @media (max-width: 1100px) {
     .cew-pslider__card {
-        flex-basis: calc((100% - 2rem) / 3);
+        flex-basis: calc((100% - 2.3rem) / 3);
     }
 }
 
 @media (max-width: 760px) {
     .cew-pslider__card {
-        flex-basis: calc((100% - 1rem) / 2);
+        flex-basis: calc((100% - 1.15rem) / 2);
+        min-inline-size: 200px;
+    }
+
+    .cew-pslider__media {
+        min-block-size: 150px;
     }
 }
 
 @media (max-width: 480px) {
     .cew-pslider__card {
-        flex-basis: 82%;
+        flex-basis: 78%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cew-pslider__card,
+    .cew-pslider__media img,
+    .cew-pslider__go,
+    .cew-pslider__view-all,
+    .cew-pslider__nav-btn {
+        transition: none;
+    }
+
+    .cew-pslider__card:hover,
+    .cew-pslider__card:focus-within {
+        transform: none;
+    }
+
+    .cew-pslider__card:hover .cew-pslider__media img,
+    .cew-pslider__card:focus-within .cew-pslider__media img {
+        transform: none;
     }
 }
 
