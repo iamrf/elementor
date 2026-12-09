@@ -2,13 +2,13 @@
 /**
  * Plugin Name: Custom Elementor Widgets (RTL)
  * Description: ویجت‌های اختصاصی المنتور با پشتیبانی کامل از RTL و فونت وزیرمتن
- * Version: 1.5.2
+ * Version: 1.6.0
  * Text Domain: custom-ew
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'CEW_VERSION', '1.5.2' );
+define( 'CEW_VERSION', '1.6.0' );
 define( 'CEW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CEW_URL', plugin_dir_url( __FILE__ ) );
 
@@ -101,6 +101,9 @@ function cew_register_widgets( $widgets_manager ) {
     require_once CEW_PATH . 'widgets/category-cards-widget.php';
     require_once CEW_PATH . 'widgets/product-slider-widget.php';
     require_once CEW_PATH . 'widgets/trust-strip-widget.php';
+    require_once CEW_PATH . 'widgets/faq-widget.php';
+    require_once CEW_PATH . 'widgets/testimonials-widget.php';
+    require_once CEW_PATH . 'widgets/cta-banner-widget.php';
 
     $widgets_manager->register( new \CEW_Hero_Card_Widget() );
     $widgets_manager->register( new \CEW_Home_Hero_Widget() );
@@ -111,5 +114,8 @@ function cew_register_widgets( $widgets_manager ) {
     $widgets_manager->register( new \CEW_Category_Cards_Widget() );
     $widgets_manager->register( new \CEW_Product_Slider_Widget() );
     $widgets_manager->register( new \CEW_Trust_Strip_Widget() );
+    $widgets_manager->register( new \CEW_Faq_Widget() );
+    $widgets_manager->register( new \CEW_Testimonials_Widget() );
+    $widgets_manager->register( new \CEW_Cta_Banner_Widget() );
 }
 add_action( 'elementor/widgets/register', 'cew_register_widgets' );

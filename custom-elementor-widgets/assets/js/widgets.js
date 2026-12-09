@@ -182,6 +182,64 @@
     scrollSlider(root, next ? 'next' : 'prev');
   });
 
+  /* ── FAQ accordion (event delegation) ── */
+  function setFaqOpen(item, open) {
+    var trigger = item.querySelector('[data-cew-faq-trigger]');
+    var panel = item.querySelector('.cew-faq__panel');
+    if (!trigger || !panel) return;
+
+    item.classList.toggle('is-open', open);
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      panel.removeAttribute('hidden');
+    } else {
+      panel.setAttribute('hidden', '');
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var trigger = event.target.closest('[data-cew-faq-trigger]');
+    if (!trigger) return;
+
+    var root = trigger.closest('[data-cew-faq]');
+    var item = trigger.closest('.cew-faq__item');
+    if (!root || !item) return;
+
+    event.preventDefault();
+    var willOpen = !item.classList.contains('is-open');
+    var multiple = root.getAttribute('data-cew-faq-multiple') === 'true';
+
+    if (!multiple) {
+      root.querySelectorAll('.cew-faq__item.is-open').forEach(function (openItem) {
+        if (openItem !== item) setFaqOpen(openItem, false);
+      });
+    }
+
+    setFaqOpen(item, willOpen);
+  });
+
+  /* ── Testimonials snap scroll ── */
+  function scrollTestimonials(root, dir) {
+    var track = root.querySelector('[data-cew-tmon-track]');
+    if (!track) return;
+    var card = track.querySelector('.cew-tmon__card');
+    var amount = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.85;
+    var rtl = getComputedStyle(track).direction === 'rtl';
+    var sign = dir === 'next' ? 1 : -1;
+    if (rtl) sign = -sign;
+    track.scrollBy({ left: sign * amount, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', function (event) {
+    var prev = event.target.closest('[data-cew-tmon-prev]');
+    var next = event.target.closest('[data-cew-tmon-next]');
+    if (!prev && !next) return;
+    var root = (prev || next).closest('[data-cew-tmon]');
+    if (!root) return;
+    event.preventDefault();
+    scrollTestimonials(root, next ? 'next' : 'prev');
+  });
+
   /* ── Elementor hooks ── */
   function bindElementor() {
     if (!window.elementorFrontend || !elementorFrontend.hooks) return;

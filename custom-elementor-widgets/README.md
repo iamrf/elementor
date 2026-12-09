@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Plugin name** | Custom Elementor Widgets (RTL) |
-| **Version** | `1.5.2` |
+| **Version** | `1.6.0` |
 | **Text domain** | `custom-ew` |
 | **Requires** | WordPress 6+, PHP 8+, Elementor 3.20+ |
 | **Category in Elementor** | ویجت‌های اختصاصی (`custom-rtl-widgets`) |
@@ -36,14 +36,14 @@
 
 ## Features
 
-- **Nine production widgets**: Navbar, Home Hero, Hero Card, Footer, plus Almas shop set (Bento Hero, Brand Marquee, Category Cards, Product Slider, Trust Strip)
+- **Twelve production widgets**: Navbar, Home Hero, Hero Card, Footer, Almas shop set (Bento Hero, Brand Marquee, Category Cards, Product Slider, Trust Strip), plus FAQ Accordion, Testimonials, and CTA Banner
 - **Full RTL** — `dir="rtl"`, CSS logical properties (`margin-inline`, `padding-block`, `text-align: start`)
 - **Vazirmatn** loaded from CDN for Persian typography
 - **Elementor GUI-first** — every user-facing field is editable in Content + Style panels
 - **Live canvas preview** via `content_template()` + inline editing
 - **Dynamic tags** on text / URL / media controls (`cew_with_dynamic()`)
 - **Unified palette** synced across CSS `:root`, PHP `CEW_COLOR_*`, and Elementor globals (includes Almas shop tokens)
-- **Mobile navbar** + product slider + video lightbox via event-delegation JS (survives Elementor re-renders)
+- **Mobile navbar** + product slider + FAQ accordion + testimonials snap-scroll + video lightbox via event-delegation JS (survives Elementor re-renders)
 - **WooCommerce-ready** product slider (manual repeater fallback when Woo is inactive)
 
 ---
@@ -64,10 +64,13 @@ custom-elementor-widgets/
 │   ├── brand-marquee-widget.php   # CEW_Brand_Marquee_Widget  → cew_brand_marquee
 │   ├── category-cards-widget.php  # CEW_Category_Cards_Widget → cew_category_cards
 │   ├── product-slider-widget.php  # CEW_Product_Slider_Widget → cew_product_slider
-│   └── trust-strip-widget.php     # CEW_Trust_Strip_Widget    → cew_trust_strip
+│   ├── trust-strip-widget.php     # CEW_Trust_Strip_Widget    → cew_trust_strip
+│   ├── faq-widget.php             # CEW_Faq_Widget            → cew_faq
+│   ├── testimonials-widget.php    # CEW_Testimonials_Widget   → cew_testimonials
+│   └── cta-banner-widget.php      # CEW_Cta_Banner_Widget     → cew_cta_banner
 ├── assets/
 │   ├── css/widgets.css            # All widget styles + :root palette (CEW + Almas)
-│   └── js/widgets.js              # Navbar, video lightbox, product slider
+│   └── js/widgets.js              # Navbar, lightbox, slider, FAQ, testimonials
 ├── .cursorrules                   # AI / contributor coding rules
 └── README.md                      # This file
 ```
@@ -314,6 +317,47 @@ Asymmetric 12-column bento grid (`20px` radius, `16px` gap) for industrial shop 
 
 ---
 
+### 10. پرسش‌های متداول (`cew_faq`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Faq_Widget` |
+| **File** | `widgets/faq-widget.php` |
+| **Icon** | `eicon-accordion` |
+| **Scripts** | `cew-widgets-script` (accordion toggle) |
+
+**Content**: section header (eyebrow + title + description); repeater of question + answer; switches for «open first» and «allow multiple open».  
+**UX**: ≥52px touch triggers, `aria-expanded` / `aria-controls`, single-open by default, plus/minus icon. Style: accent, item background, typography, radius, padding.
+
+---
+
+### 11. نظرات مشتریان (`cew_testimonials`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Testimonials_Widget` |
+| **File** | `widgets/testimonials-widget.php` |
+| **Icon** | `eicon-testimonial-carousel` |
+| **Scripts** | `cew-widgets-script` (mobile prev/next snap) |
+
+**Content**: header + repeater (quote, name, role, optional avatar, 1–5 rating).  
+**Layout**: 3-column grid on desktop; horizontal snap-scroll + 44px nav buttons below `900px`. Avatar falls back to name initial. Style: accent, card surface, typography, radius.
+
+---
+
+### 12. بنر فراخوان (`cew_cta_banner`)
+
+| | |
+|---|---|
+| **Class** | `CEW_Cta_Banner_Widget` |
+| **File** | `widgets/cta-banner-widget.php` |
+| **Icon** | `eicon-call-to-action` |
+
+**Content**: eyebrow, title, description, optional background image; primary CTA + optional secondary CTA (links).  
+**Layout**: navy banner with optional media + overlay; dual actions side-by-side → full-width stacked buttons on small screens (≥48px tap height). Style: bg, accent, overlay strength, typography, radius, padding.
+
+---
+
 ## Design system (colors & typography)
 
 Keep these three layers in sync whenever you change a brand color:
@@ -362,7 +406,7 @@ ln -s "$(pwd)/custom-elementor-widgets" /path/to/wp-content/plugins/custom-eleme
 
 1. WP Admin → **Plugins** → Activate **Custom Elementor Widgets (RTL)**  
 2. Confirm Elementor is active  
-3. Open Elementor editor → search «ناوبری»، «هیرو»، «بنتو»، «برند»، «دسته»، «محصول»، or «اعتماد»
+3. Open Elementor editor → search «ناوبری»، «هیرو»، «بنتو»، «برند»، «دسته»، «محصول»، «اعتماد»، «پرسش»، «نظر»، or «فراخوان»
 
 ---
 
@@ -378,7 +422,10 @@ Recommended canvas stack (top → bottom):
 4. **کارت‌های دسته‌بندی** — header + 5 category image cards  
 5. **اسلایدر محصولات** — manual or WooCommerce latest products  
 6. **نوار اعتماد** — 4 trust pills on navy bar  
-7. **پابرگ سایت** — brand, link columns, contact, social, copyright  
+7. **نظرات مشتریان** — social proof (snap-scroll on mobile)  
+8. **پرسش‌های متداول** — accordion FAQ  
+9. **بنر فراخوان** — dual CTA conversion band  
+10. **پابرگ سایت** — brand, link columns, contact, social, copyright  
 
 **Classic brand landing**
 
@@ -396,8 +443,11 @@ Recommended canvas stack (top → bottom):
 - [ ] Bento / hero media filled; video URL opens lightbox  
 - [ ] One primary CTA destination per card / section  
 - [ ] Product slider source set (manual or Woo)  
+- [ ] FAQ answers filled; accordion opens/closes on mobile  
+- [ ] Testimonials readable; snap-scroll works under 900px  
+- [ ] CTA banner primary link set; buttons full-width on small screens  
 - [ ] Footer `{year}` / `{site}` copyright reads correctly after publish  
-- [ ] Mobile: navbar hamburger, category 2-col grid, product snap scroll 
+- [ ] Mobile: navbar hamburger, category 2-col grid, product / testimonial snap scroll
 
 ---
 
@@ -586,7 +636,7 @@ cew_register_gui_text_style(
 |--------|--------|-------------|
 | `vazirmatn-font` | jsDelivr Vazirmatn v33.003 | Frontend, editor, preview |
 | `cew-widgets-style` | `assets/css/widgets.css` | Same (depends on font) |
-| `cew-widgets-script` | `assets/js/widgets.js` | Frontend + editor/preview; required by navbar, bento hero, product slider via `get_script_depends()` |
+| `cew-widgets-script` | `assets/js/widgets.js` | Frontend + editor/preview; required by navbar, bento hero, product slider, FAQ, testimonials via `get_script_depends()` |
 
 Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueue_scripts`, and `elementor/preview/enqueue_styles`. Enqueue hooks cover frontend, preview, and editor chrome.
 
@@ -595,6 +645,8 @@ Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueu
 - Navbar mobile toggle (delegated)
 - Bento video lightbox (YouTube / Vimeo / MP4)
 - Product slider prev/next scroll (RTL-aware)
+- FAQ accordion open/close (single or multiple; `aria-expanded`)
+- Testimonials mobile prev/next snap scroll (RTL-aware)
 
 ---
 
@@ -602,9 +654,15 @@ Registration runs early on `wp_enqueue_scripts`, `elementor/editor/before_enqueu
 
 Document notable changes here when you bump the version.
 
-### 1.5.2
+### 1.6.0
 
 - Current release in plugin header / `CEW_VERSION`
+- Added `cew_faq` — accessible FAQ accordion (touch-sized triggers, single/multiple open)
+- Added `cew_testimonials` — review cards with rating/avatar; snap-scroll + nav on mobile
+- Added `cew_cta_banner` — conversion banner with dual CTAs and optional background image
+
+### 1.5.2
+
 - Redesigned `cew_product_slider` catalog cards: media wash, accent dot, spec pill, price + go CTA, refined hover/focus
 
 ### 1.5.1
